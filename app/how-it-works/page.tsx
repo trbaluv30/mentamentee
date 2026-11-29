@@ -106,10 +106,10 @@ export default function HowItWorksPage() {
             </H2>
           </div>
           <div className="rounded-3xl border border-slate-200 p-6 md:p-8">
-            <h3 className="text-2xl font-black text-slate-950">Online</h3>
+            <h3 className="text-2xl font-black text-slate-950">1-on-1 video calls</h3>
             <p className="mt-2 text-lg leading-relaxed text-slate-700">
-              1-on-1 video calls with a mentor already working in the US, Australia or New Zealand. You see both your
-              time and your mentor&apos;s time on every booking.
+              1-on-1 video calls with a mentor a few years ahead of you. Many of our mentors now work abroad, in places
+              like the US, Australia or New Zealand. You see both your time and your mentor&apos;s time on every booking.
             </p>
           </div>
           <div className="rounded-3xl border border-slate-200 p-6 md:p-8">

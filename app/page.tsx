@@ -59,8 +59,8 @@ export default function HomePage() {
             <span className="text-teal-700">now and here.</span>
           </h1>
           <Lead className="mt-6 max-w-2xl md:mt-8">
-            Talk to someone who stood exactly where you are now, just a few years ago, and who made it to the United
-            States, Australia or New Zealand. Plan your next five to six years with them, and skip the costly mistakes.
+            Talk to someone who stood where you stand today, just a few years ago. They made the journey, and now they
+            can light the way for you. Plan your next five to six years together, and skip the costly mistakes.
           </Lead>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Cta href="/join">Join the free waitlist</Cta>

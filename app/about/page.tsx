@@ -79,7 +79,7 @@ const STAGES = [
     years: "Years 5–6",
     stage: "Final year or internship",
     plan: "Internships, US clinical experience, letters of recommendation, residency applications, and registration with AHPRA or a nursing or physio board.",
-    guide: "First-year residents and junior nurses and physios in the US, Australia or New Zealand",
+    guide: "First-year residents and junior nurses and physios, often working in places like the US, Australia or New Zealand",
   },
 ];
 
@@ -92,7 +92,7 @@ const VALUES = [
   {
     title: "Lived Experience",
     promise: "You learn from someone who just did it.",
-    body: "Your mentor cleared the same exam, moved to the same country or matched into the same programme only a few years ago. You get real, recent, first-hand knowledge, not theory.",
+    body: "Your mentor cleared the same exam, moved to the same country or matched into the same program only a few years ago. You get real, recent, first-hand knowledge, not theory.",
   },
   {
     title: "Honest Guidance",
@@ -256,7 +256,7 @@ function FounderNoteProfessional() {
         </p>
         <p>
           For years I mentored students for free, often spending hours helping them choose schools, plan licensing exams
-          and understand the steps to practise abroad. She noticed how much those conversations changed the decisions
+          and understand the steps to practice abroad. She noticed how much those conversations changed the decisions
           students and their families made, and how few students had access to anyone like that. Her suggestion was
           simple: make this kind of guidance available to every student who needs it, and make sure the mentors who give
           it are properly recognised.
@@ -317,7 +317,8 @@ export default function AboutPage() {
                   {TAGLINE}
                 </p>
                 <p className="mt-6 text-[17px] leading-relaxed text-slate-700 md:text-lg">
-                  You want to become a doctor, nurse or physiotherapist in the United States, Australia or New Zealand. You
+                  You want to become a doctor, nurse or physiotherapist, and maybe build your life in a place like the
+                  United States, Australia or New Zealand. You
                   might be in Lahore or Lagos, Kathmandu or Cairo, Manila, Bogotá or Kingston. Wherever you are, you
                   deserve to see the whole road before you spend years and your family&apos;s savings on it.
                 </p>
@@ -474,7 +475,7 @@ export default function AboutPage() {
               Finding your right mentor shouldn&apos;t depend on who signs up first or who can pay the most. So our matching
               engine, <strong className="text-slate-900">Pathway Match</strong>, is built on some of the most respected
               ideas in economics: the same family of research behind the US medical residency match and kidney exchange
-              programmes that have helped thousands of patients receive transplants.
+              programs that have helped thousands of patients receive transplants.
             </p>
             <ul className="grid gap-4 md:gap-6 lg:grid-cols-3">
               {MATCH_LAYERS.map((m) => (

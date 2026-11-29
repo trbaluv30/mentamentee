@@ -29,7 +29,7 @@ import {
 export const metadata: Metadata = {
   title: "Become a mentor",
   description:
-    "You made it to the US, Australia or New Zealand, or you're a few years ahead. Mentor the next student, on your schedule, and get paid in USD, AUD or NZD.",
+    "You walked this path a few years ago, maybe all the way to a place like the US, Australia or New Zealand. Mentor the next student, on your schedule, and get paid in USD, AUD or NZD.",
 };
 
 const WHY = [
