@@ -318,12 +318,12 @@ export function DateOfBirthField({
 export function DobScript({ minAge, adultAge }: { minAge: number; adultAge: number }) {
   const js = `(function(){try{
 var g=function(i){return document.getElementById(i)};
-var box=g('guardian_box'),note=g('dob_note');if(!box||!note)return;
+var box=g('guardian_box'),note=g('dob_note'),li=g('linkedin_box');if(!box||!note)return;
 var req=box.querySelectorAll('input[name^="guardian_"]');
 function age(){var d=+g('dob_day').value,m=+g('dob_month').value,y=+g('dob_year').value;if(!d||!m||!y)return null;
 var t=new Date(),a=t.getFullYear()-y;if(t.getMonth()+1<m||(t.getMonth()+1===m&&t.getDate()<d))a--;return a}
 function run(){var a=age(),minor=a!==null&&a>=${minAge}&&a<${adultAge};
-box.hidden=!minor;for(var i=0;i<req.length;i++)req[i].required=minor;
+box.hidden=!minor;if(li)li.hidden=!(a!==null&&a>=${adultAge});for(var i=0;i<req.length;i++)req[i].required=minor;
 note.textContent=a===null?'':a<${minAge}?'You need to be ${minAge} or older to join. Please come back when you turn ${minAge}.':'';}
 ['dob_day','dob_month','dob_year'].forEach(function(i){g(i).addEventListener('change',run)});run();
 }catch(e){}})();`;

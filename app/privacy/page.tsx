@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <Container className="max-w-3xl py-10 md:py-16">
       <h1 className="text-4xl font-black tracking-tight text-slate-950 md:text-5xl">Privacy notice</h1>
-      <p className="mt-2 text-slate-600">Draft · Waitlist stage · Version waitlist-draft-2026-11-29</p>
+      <p className="mt-2 text-slate-600">Draft · Waitlist stage · Version waitlist-draft-2026-11-29b</p>
       <div className="mt-6">
         <DraftBanner>
           This notice is a draft under legal review. It covers the waitlist and mentor applications only. A full privacy
@@ -39,7 +39,8 @@ export default function PrivacyPage() {
         <h2>What we collect</h2>
         <ul>
           <li>
-            <strong>Mentees:</strong> your name, email, optional WhatsApp number, date of birth, home country, country you
+            <strong>Mentees:</strong> your name, email, optional WhatsApp number, date of birth, optional LinkedIn profile
+            link (only if you are 18 or older), home country, country you
             live in, career goal, stage, target destinations, exams, your biggest
             question, optional budget range, languages, how you heard about us and your browser&apos;s time zone. If you
             are under 18, your parent or guardian&apos;s name and email. If you are 18 or older, we don&apos;t keep any

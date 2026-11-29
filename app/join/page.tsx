@@ -101,6 +101,17 @@ export default async function JoinPage({ searchParams }: Props) {
                 </Checkbox>
               </div>
             </div>
+            <div id="linkedin_box" className="md:col-span-2">
+              <TextField
+                name="linkedin"
+                label="Your LinkedIn profile"
+                type="url"
+                inputMode="url"
+                placeholder="linkedin.com/in/your-name"
+                hint="It helps us match you with the right mentor. Mentors never see it."
+                maxLength={300}
+              />
+            </div>
             <DobScript minAge={MIN_AGE} adultAge={ADULT_AGE} />
           </Fieldset>
 
