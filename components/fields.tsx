@@ -50,7 +50,7 @@ export function TextField({
   inputMode?: "text" | "email" | "tel" | "url";
 }) {
   return (
-    <label className={`block ${wrap(wide)}`}>
+    <label className={`stack ${wrap(wide)}`}>
       <span className="label">
         {label}
         <Req required={required} hide={hideOptional} />
@@ -93,7 +93,7 @@ export function SelectField({
   defaultValue = "",
 }: Base & { options: Option[]; defaultValue?: string }) {
   return (
-    <label className={`block ${wrap(wide)}`}>
+    <label className={`stack ${wrap(wide)}`}>
       <span className="label">
         {label}
         <Req required={required} />
@@ -116,7 +116,7 @@ export function SelectField({
 /** Every country, with the most common ones first. */
 export function CountryField({ name, label, hint, required, wide, defaultValue = "" }: Base & { defaultValue?: string }) {
   return (
-    <label className={`block ${wrap(wide)}`}>
+    <label className={`stack ${wrap(wide)}`}>
       <span className="label">
         {label}
         <Req required={required} />
@@ -261,13 +261,13 @@ export function DateOfBirthField({
   hint?: ReactNode;
 }) {
   return (
-    <fieldset className="md:col-span-2">
+    <fieldset className="stack">
       <legend className="label">Your date of birth</legend>
       {hint && <span className="hint">{hint}</span>}
-      <div className="mt-1.5 grid grid-cols-[minmax(0,0.75fr)_minmax(0,1.3fr)_minmax(0,1.1fr)] gap-2 sm:gap-3 md:max-w-lg">
+      <div className="stack-end grid grid-cols-3 gap-2 lg:gap-3">
         <label className="block">
           <span className="sr-only">Day</span>
-          <select className="field mt-0 px-2.5 sm:px-3.5" name="dob_day" id="dob_day" required autoComplete="bday-day" defaultValue="">
+          <select className="field mt-0 px-2.5 lg:px-3.5" name="dob_day" id="dob_day" required autoComplete="bday-day" defaultValue="">
             <option value="" disabled>
               Day
             </option>
@@ -280,20 +280,20 @@ export function DateOfBirthField({
         </label>
         <label className="block">
           <span className="sr-only">Month</span>
-          <select className="field mt-0 px-2.5 sm:px-3.5" name="dob_month" id="dob_month" required autoComplete="bday-month" defaultValue="">
+          <select className="field mt-0 px-2.5 lg:px-3.5" name="dob_month" id="dob_month" required autoComplete="bday-month" defaultValue="">
             <option value="" disabled>
               Month
             </option>
             {months.map((m, i) => (
               <option key={m} value={i + 1}>
-                {m}
+                {m.slice(0, 3)}
               </option>
             ))}
           </select>
         </label>
         <label className="block">
           <span className="sr-only">Year</span>
-          <select className="field mt-0 px-2.5 sm:px-3.5" name="dob_year" id="dob_year" required autoComplete="bday-year" defaultValue="">
+          <select className="field mt-0 px-2.5 lg:px-3.5" name="dob_year" id="dob_year" required autoComplete="bday-year" defaultValue="">
             <option value="" disabled>
               Year
             </option>

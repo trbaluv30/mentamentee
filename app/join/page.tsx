@@ -139,17 +139,23 @@ export default async function JoinPage({ searchParams }: Props) {
               options={[...DESTINATIONS, { value: "UNSURE", label: "I'm Not Sure Yet" }]}
               defaultValues={corridor?.to}
             />
-            <SelectField
-              name="target_year"
-              label="When do you hope to start abroad?"
-              options={targetYears()}
-            />
             <ChoiceGroup
               name="exams"
               label="Exams you've taken or are planning"
               hint="Choose any that apply."
               columns={3}
               options={EXAMS}
+            />
+            <SelectField
+              name="target_year"
+              label="When do you hope to start abroad?"
+              options={targetYears()}
+            />
+            <SelectField
+              name="budget"
+              label="What could you spend on one session?"
+              hint="Only our team sees this. Mentors never do."
+              options={BUDGET_BANDS}
             />
           </Fieldset>
 
@@ -160,12 +166,6 @@ export default async function JoinPage({ searchParams }: Props) {
               hint="For example: which exam to take first, whether your college is accepted, or how much it will all cost. Please don't share health details or ID numbers."
               required
               maxLength={1000}
-            />
-            <SelectField
-              name="budget"
-              label="What could you spend on one session?"
-              hint="Only our team sees this. Mentors never do."
-              options={BUDGET_BANDS}
             />
             <TextField
               name="languages"
