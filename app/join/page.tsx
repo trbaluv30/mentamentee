@@ -128,7 +128,6 @@ export default async function JoinPage({ searchParams }: Props) {
               label="When do you hope to start abroad?"
               options={targetYears()}
             />
-            <TextField name="city" label="Your city" hint="Optional. The city where you live now." maxLength={80} />
             <ChoiceGroup
               name="exams"
               label="Exams you've taken or are planning"
@@ -156,7 +155,7 @@ export default async function JoinPage({ searchParams }: Props) {
               name="languages"
               label="Other languages you speak"
               hint="Sessions are in English. This helps us match you."
-              placeholder="Hindi, Tagalog, Urdu…"
+              placeholder="Tamil, Armenian, Hindi, Tagalog, Urdu…"
               maxLength={120}
             />
             <SelectField name="heard_from" label="How did you hear about us?" options={HEARD_FROM} />

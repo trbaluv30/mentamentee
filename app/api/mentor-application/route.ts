@@ -15,7 +15,7 @@ import {
 export const runtime = "nodejs";
 
 const TABLE = process.env.AIRTABLE_MENTORS_TABLE || "Mentor Applications";
-const PRIVACY_VERSION = "waitlist-draft-2026-11-24";
+const PRIVACY_VERSION = "waitlist-draft-2026-11-27";
 const BACK = "/become-a-mentor";
 
 export async function POST(req: Request) {
@@ -32,7 +32,6 @@ export async function POST(req: Request) {
       required: true,
       label: "Where you live now",
     }),
-    City: f.text("city", { max: 80 }),
     Profession: f.choice("profession", values(PROFESSIONS), { required: true, label: "Profession" }),
     "Current stage": f.choice("stage", values(MENTOR_STAGES), { required: true, label: "Current stage" }),
     Specialty: f.text("specialty", { max: 120 }),
@@ -43,8 +42,6 @@ export async function POST(req: Request) {
       required: true,
       label: "stage you can guide",
     }),
-    // Sessions are online only for now.
-    "Offers online": true,
     "Hours per month": f.choice("hours", values(HOURS_PER_MONTH), { required: true, label: "Hours per month" }),
     "Other languages": f.text("languages", { max: 120 }),
     Motivation: f.text("motivation", { required: true, max: 1500, label: "Why you want to mentor" }),
