@@ -60,13 +60,6 @@ export const FRAMEWORK_STAGES: Option[] = [
   { value: "years_5_6", label: "Years 5–6: electives, LoRs, residency / registration" },
 ];
 
-export const AGE_BANDS: Option[] = [
-  { value: "under_16", label: "Under 16" },
-  { value: "16_17", label: "16–17" },
-  { value: "18_24", label: "18–24" },
-  { value: "25_plus", label: "25 or older" },
-];
-
 export const BUDGET_BANDS: Option[] = [
   { value: "under_15", label: "Under US$15" },
   { value: "15_30", label: "US$15–30" },

@@ -22,7 +22,8 @@ export default async function ThanksPage({ searchParams }: Props) {
         </p>
         {p.minor === "1" && (
           <p className="mx-auto mt-4 max-w-xl rounded-2xl bg-amber-50 p-4 text-[15px] text-amber-950">
-            Because you are 16 or 17, we&apos;ll also contact your parent or guardian to confirm before you can book.
+            Because you are under 18, we&apos;ll also email your parent or guardian. They need to confirm before you can
+            book a session.
           </p>
         )}
         <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">

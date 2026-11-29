@@ -1,7 +1,7 @@
 // Creates the two Airtable tables the website writes to.
 // Run once:  AIRTABLE_TOKEN=pat... AIRTABLE_BASE_ID=app... npm run airtable:setup
 // The token needs the scopes: data.records:write, schema.bases:read, schema.bases:write
-// Safe to re-run: tables that already exist are skipped.
+// Safe to re-run: tables that already exist are kept, and any fields they are missing are added.
 
 const token = process.env.AIRTABLE_TOKEN;
 const base = process.env.AIRTABLE_BASE_ID;
@@ -15,6 +15,8 @@ const long = (name) => ({ name, type: "multilineText" });
 const email = (name) => ({ name, type: "email" });
 const phone = (name) => ({ name, type: "phoneNumber" });
 const url = (name) => ({ name, type: "url" });
+const date = (name) => ({ name, type: "date", options: { dateFormat: { name: "iso" } } });
+const number = (name) => ({ name, type: "number", options: { precision: 0 } });
 const check = (name) => ({ name, type: "checkbox", options: { icon: "check", color: "greenBright" } });
 // Select options are added automatically on first use (the site sends typecast: true).
 const single = (name, choices = []) => ({ name, type: "singleSelect", options: { choices: choices.map((c) => ({ name: c })) } });
@@ -29,7 +31,10 @@ const TABLES = [
       text("Full name"),
       email("Email"),
       phone("WhatsApp"),
+      date("Date of birth"),
+      number("Age at sign-up"),
       single("Age band", ["16_17", "18_24", "25_plus"]),
+      check("Under 18"),
       text("Guardian name"),
       email("Guardian email"),
       check("Guardian confirmed"),
@@ -88,12 +93,28 @@ const headers = { Authorization: `Bearer ${token}`, "Content-Type": "application
 
 const existing = await fetch(api, { headers }).then(async (r) => {
   if (!r.ok) throw new Error(`Could not read base (${r.status}): ${await r.text()}`);
-  return (await r.json()).tables.map((t) => t.name);
+  return (await r.json()).tables;
 });
 
 for (const table of TABLES) {
-  if (existing.includes(table.name)) {
-    console.log(`✓ "${table.name}" already exists, skipped`);
+  const found = existing.find((t) => t.name === table.name);
+  if (found) {
+    // The table exists: add only the fields it is missing (for example "Date of birth").
+    const have = new Set(found.fields.map((f) => f.name));
+    const missing = table.fields.filter((f) => !have.has(f.name));
+    if (missing.length === 0) {
+      console.log(`✓ "${table.name}" already up to date`);
+      continue;
+    }
+    for (const field of missing) {
+      const res = await fetch(`${api}/${found.id}/fields`, { method: "POST", headers, body: JSON.stringify(field) });
+      if (!res.ok) {
+        console.error(`✗ "${table.name}" → "${field.name}": ${res.status} ${await res.text()}`);
+        process.exitCode = 1;
+      } else {
+        console.log(`✓ added "${field.name}" to "${table.name}"`);
+      }
+    }
     continue;
   }
   const res = await fetch(api, { method: "POST", headers, body: JSON.stringify(table) });
