@@ -4,6 +4,8 @@ import {
   Checkbox,
   ChoiceGroup,
   CountryField,
+  DateOfBirthField,
+  DobScript,
   Fieldset,
   FormError,
   Honeypot,
@@ -14,9 +16,9 @@ import {
   TimezoneInput,
 } from "@/components/fields";
 import { Container, Eyebrow } from "@/components/ui";
+import { ADULT_AGE, MIN_AGE, MONTHS, birthYears } from "@/lib/age";
 import { corridorBySlug } from "@/lib/corridors";
 import {
-  AGE_BANDS,
   BUDGET_BANDS,
   DESTINATIONS,
   EXAMS,
@@ -73,19 +75,40 @@ export default async function JoinPage({ searchParams }: Props) {
               hint="Include your country code."
               maxLength={25}
             />
-            <SelectField name="age_band" label="Your age" required options={AGE_BANDS} hint="You must be 16 or older." />
-            <div className="rounded-2xl bg-amber-50 p-4 md:col-span-2">
-              <p className="font-bold text-amber-950">Are you 16 or 17?</p>
-              <p className="mt-1 text-[15px] text-amber-950">
-                Please add a parent or guardian. We&apos;ll ask them to confirm before you can book, and you&apos;ll only
-                have online sessions.
+            <DateOfBirthField
+              months={MONTHS}
+              years={birthYears()}
+              hint={
+                <>
+                  You must be {MIN_AGE} or older. We use your date of birth for three things: to check your age, to know
+                  if a parent needs to join you, and to send you a birthday message. Mentors never see it.
+                </>
+              }
+            />
+            <div id="guardian_box" className="rounded-2xl bg-amber-50 p-4 md:col-span-2 md:p-6">
+              <p className="font-bold text-amber-950">Are you under {ADULT_AGE}? Add a parent or guardian.</p>
+              <p className="mt-1 text-[15px] leading-relaxed text-amber-950">
+                If you are {MIN_AGE} or {ADULT_AGE - 1}, a parent or guardian must agree before you can use Ment-a-Mentee.
+                We will email them to confirm. Before your first session, they will also check their own ID and agree to
+                our Terms for you. Your sessions will be online only, and they can join any session.
               </p>
               <div className="mt-4 grid gap-4 md:grid-cols-2">
-                <TextField name="guardian_name" label="Parent or guardian's name" maxLength={120} />
-                <TextField name="guardian_email" label="Parent or guardian's email" type="email" inputMode="email" />
-                <Checkbox name="guardian_confirm">My parent or guardian knows I am joining Ment-a-Mentee.</Checkbox>
+                <TextField name="guardian_name" label="Parent or guardian's full name" hideOptional autoComplete="off" maxLength={120} />
+                <TextField
+                  name="guardian_email"
+                  label="Parent or guardian's email"
+                  type="email"
+                  inputMode="email"
+                  autoComplete="off"
+                  hideOptional
+                />
+                <Checkbox name="guardian_confirm">
+                  My parent or guardian knows I am joining. They agree that I can share these details, and that Ment-a-Mentee
+                  can email them.
+                </Checkbox>
               </div>
             </div>
+            <DobScript minAge={MIN_AGE} adultAge={ADULT_AGE} />
           </Fieldset>
 
           <Fieldset legend="Where you are now" step={2}>
@@ -120,7 +143,7 @@ export default async function JoinPage({ searchParams }: Props) {
               hint="Choose all that apply."
               required
               columns={2}
-              options={[...DESTINATIONS, { value: "UNSURE", label: "I'm not sure yet" }]}
+              options={[...DESTINATIONS, { value: "UNSURE", label: "I'm Not Sure Yet" }]}
               defaultValues={corridor?.to}
             />
             <SelectField

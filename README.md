@@ -50,7 +50,7 @@ npm run dev                  # http://localhost:3000
    ```bash
    AIRTABLE_TOKEN=pat... AIRTABLE_BASE_ID=app... npm run airtable:setup
    ```
-   This creates the `Waitlist` and `Mentor Applications` tables. Afterwards you can make a new token with only `data.records:write` for the website.
+   This creates the `Waitlist` and `Mentor Applications` tables. If the tables already exist, it adds any fields they are missing (for example `Date of birth`), so re-run it after a change that adds a field. Afterwards you can make a new token with only `data.records:write` for the website.
 2. **Cloudflare.** In the Cloudflare dashboard go to **Workers & Pages → Create → Import a repository**. Connect GitHub, pick `trbaluv30/mentamentee`, and use:
    - Build command: `npx opennextjs-cloudflare build`
    - Deploy command: `npx opennextjs-cloudflare deploy`

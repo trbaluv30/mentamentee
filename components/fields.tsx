@@ -25,8 +25,8 @@ export function Fieldset({ legend, step, children }: { legend: string; step?: nu
 type Base = { name: string; label: string; hint?: string; required?: boolean; wide?: boolean };
 
 const wrap = (wide?: boolean) => (wide ? "md:col-span-2" : "");
-const Req = ({ required }: { required?: boolean }) =>
-  required ? null : <span className="font-normal text-slate-500"> (optional)</span>;
+const Req = ({ required, hide }: { required?: boolean; hide?: boolean }) =>
+  required || hide ? null : <span className="font-normal text-slate-500"> (optional)</span>;
 
 export function TextField({
   name,
@@ -39,7 +39,10 @@ export function TextField({
   placeholder,
   maxLength = 200,
   inputMode,
+  hideOptional,
 }: Base & {
+  /** Don't show "(optional)" for fields that are only needed in some cases. */
+  hideOptional?: boolean;
   type?: "text" | "email" | "tel" | "url";
   autoComplete?: string;
   placeholder?: string;
@@ -50,7 +53,7 @@ export function TextField({
     <label className={`block ${wrap(wide)}`}>
       <span className="label">
         {label}
-        <Req required={required} />
+        <Req required={required} hide={hideOptional} />
       </span>
       {hint && <span className="hint">{hint}</span>}
       <input
@@ -242,4 +245,87 @@ export function SubmitButton({ children }: { children: ReactNode }) {
       {children}
     </button>
   );
+}
+
+/**
+ * Date of birth as three dropdowns (day, month, year). Dropdowns avoid the DD/MM vs MM/DD mix-up,
+ * work on every phone, and need no date-picker script.
+ */
+export function DateOfBirthField({
+  months,
+  years,
+  hint,
+}: {
+  months: string[];
+  years: number[];
+  hint?: ReactNode;
+}) {
+  return (
+    <fieldset className="md:col-span-2">
+      <legend className="label">Your date of birth</legend>
+      {hint && <span className="hint">{hint}</span>}
+      <div className="mt-1.5 grid grid-cols-[minmax(0,0.75fr)_minmax(0,1.3fr)_minmax(0,1.1fr)] gap-2 sm:gap-3 md:max-w-lg">
+        <label className="block">
+          <span className="sr-only">Day</span>
+          <select className="field mt-0 px-2.5 sm:px-3.5" name="dob_day" id="dob_day" required autoComplete="bday-day" defaultValue="">
+            <option value="" disabled>
+              Day
+            </option>
+            {Array.from({ length: 31 }, (_, i) => (
+              <option key={i + 1} value={i + 1}>
+                {i + 1}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block">
+          <span className="sr-only">Month</span>
+          <select className="field mt-0 px-2.5 sm:px-3.5" name="dob_month" id="dob_month" required autoComplete="bday-month" defaultValue="">
+            <option value="" disabled>
+              Month
+            </option>
+            {months.map((m, i) => (
+              <option key={m} value={i + 1}>
+                {m}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block">
+          <span className="sr-only">Year</span>
+          <select className="field mt-0 px-2.5 sm:px-3.5" name="dob_year" id="dob_year" required autoComplete="bday-year" defaultValue="">
+            <option value="" disabled>
+              Year
+            </option>
+            {years.map((y) => (
+              <option key={y} value={y}>
+                {y}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <p id="dob_note" aria-live="polite" className="mt-2 empty:hidden rounded-xl bg-amber-50 px-3.5 py-2.5 text-[15px] font-semibold text-amber-950" />
+    </fieldset>
+  );
+}
+
+/**
+ * Small inline script (progressive enhancement): once a full date of birth is chosen, it shows the
+ * parent or guardian box only to people under 18 and makes those fields required. Without JavaScript
+ * the box always shows and the server still checks everything.
+ */
+export function DobScript({ minAge, adultAge }: { minAge: number; adultAge: number }) {
+  const js = `(function(){try{
+var g=function(i){return document.getElementById(i)};
+var box=g('guardian_box'),note=g('dob_note');if(!box||!note)return;
+var req=box.querySelectorAll('input[name^="guardian_"]');
+function age(){var d=+g('dob_day').value,m=+g('dob_month').value,y=+g('dob_year').value;if(!d||!m||!y)return null;
+var t=new Date(),a=t.getFullYear()-y;if(t.getMonth()+1<m||(t.getMonth()+1===m&&t.getDate()<d))a--;return a}
+function run(){var a=age(),minor=a!==null&&a>=${minAge}&&a<${adultAge};
+box.hidden=!minor;for(var i=0;i<req.length;i++)req[i].required=minor;
+note.textContent=a===null?'':a<${minAge}?'You need to be ${minAge} or older to join. Please come back when you turn ${minAge}.':minor?'You are under ${adultAge}, so please add a parent or guardian below.':'';}
+['dob_day','dob_month','dob_year'].forEach(function(i){g(i).addEventListener('change',run)});run();
+}catch(e){}})();`;
+  return <script dangerouslySetInnerHTML={{ __html: js }} />;
 }

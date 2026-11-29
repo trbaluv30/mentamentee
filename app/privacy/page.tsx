@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <Container className="max-w-3xl py-10 md:py-16">
       <h1 className="text-4xl font-black tracking-tight text-slate-950 md:text-5xl">Privacy notice</h1>
-      <p className="mt-2 text-slate-600">Draft · Waitlist stage · Version waitlist-draft-2026-11-24</p>
+      <p className="mt-2 text-slate-600">Draft · Waitlist stage · Version waitlist-draft-2026-11-29</p>
       <div className="mt-6">
         <DraftBanner>
           This notice is a draft under legal review. It covers the waitlist and mentor applications only. A full privacy
@@ -27,6 +27,7 @@ export default function PrivacyPage() {
           <li>We never sell your data, and we don&apos;t use advertising trackers.</li>
           <li>Your data is stored in the United States. You can ask us to see, fix or delete it at any time.</li>
           <li>We only email you launch news if you tick the box, and never if you are under 18.</li>
+          <li>We ask for your date of birth to check your age and to send you a birthday message. Mentors never see it.</li>
         </ul>
 
         <h2>Who we are</h2>
@@ -38,10 +39,11 @@ export default function PrivacyPage() {
         <h2>What we collect</h2>
         <ul>
           <li>
-            <strong>Mentees:</strong> your name, email, optional WhatsApp number, age band, home country, country you
+            <strong>Mentees:</strong> your name, email, optional WhatsApp number, date of birth, home country, country you
             live in, career goal, stage, target destinations, exams, your biggest
             question, optional budget range, languages, how you heard about us and your browser&apos;s time zone. If you
-            are 16 or 17, your parent or guardian&apos;s name and email.
+            are under 18, your parent or guardian&apos;s name and email. If you are 18 or older, we don&apos;t keep any
+            parent or guardian details.
           </li>
           <li>
             <strong>Mentor applicants:</strong> your name, email, optional WhatsApp and LinkedIn, home and current
@@ -74,6 +76,25 @@ export default function PrivacyPage() {
             for consent to a cross-border transfer.
           </li>
         </ul>
+        <h3>Why we ask for your date of birth</h3>
+        <ul>
+          <li>
+            <strong>To check your age.</strong> You must be 16 or older to join. We work out your age from your date of
+            birth, so you don&apos;t have to.
+          </li>
+          <li>
+            <strong>To keep young people safe.</strong> If you are under 18, a parent or guardian must agree before you
+            can book.
+          </li>
+          <li>
+            <strong>To send you a birthday message.</strong> It is a short greeting with no ads. If you don&apos;t want
+            it, email <a href="mailto:privacy@mentamentee.com">privacy@mentamentee.com</a> and we will stop.
+          </li>
+        </ul>
+        <p>
+          Only our team can see your date of birth. Mentors never see it. We don&apos;t use it for ads or share it with
+          anyone else. Later, when you check your ID before a booking, we compare it with your ID.
+        </p>
         <p>Our team may see your budget range. Mentors never see it.</p>
 
         <h2>Who we share it with</h2>
@@ -91,8 +112,10 @@ export default function PrivacyPage() {
 
         <h2>Under 18</h2>
         <p>
-          You must be 16 or older to join. If you are 16 or 17, we will contact your parent or guardian to confirm
-          before you can book a session. We don&apos;t send marketing to anyone under 18.
+          You must be 16 or older to join. If you are under 16, we don&apos;t save anything you type in the form. If
+          you are 16 or 17, we will email your parent or guardian to confirm. Before you can book a session, they must
+          check their own ID and agree to our Terms for you. Your sessions are online only, and they can join any
+          session. We don&apos;t send marketing to anyone under 18.
         </p>
 
         <h2>Your rights</h2>
