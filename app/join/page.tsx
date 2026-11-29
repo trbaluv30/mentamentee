@@ -78,19 +78,12 @@ export default async function JoinPage({ searchParams }: Props) {
             <DateOfBirthField
               months={MONTHS}
               years={birthYears()}
-              hint={
-                <>
-                  You must be {MIN_AGE} or older. We use your date of birth for three things: to check your age, to know
-                  if a parent needs to join you, and to send you a birthday message. Mentors never see it.
-                </>
-              }
+              hint={<>You must be {MIN_AGE} or older. Mentors never see your date of birth.</>}
             />
             <div id="guardian_box" className="rounded-2xl bg-amber-50 p-4 md:col-span-2 md:p-6">
               <p className="font-bold text-amber-950">Are you under {ADULT_AGE}? Add a parent or guardian.</p>
               <p className="mt-1 text-[15px] leading-relaxed text-amber-950">
-                If you are {MIN_AGE} or {ADULT_AGE - 1}, a parent or guardian must agree before you can use Ment-a-Mentee.
-                We will email them to confirm. Before your first session, they will also check their own ID and agree to
-                our Terms for you. Your sessions will be online only, and they can join any session.
+                A parent or guardian must agree before you can book a session. We will email them to confirm.
               </p>
               <div className="mt-4 grid gap-4 md:grid-cols-2">
                 <TextField name="guardian_name" label="Parent or guardian's full name" hideOptional autoComplete="off" maxLength={120} />
