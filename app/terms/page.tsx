@@ -61,9 +61,6 @@ export default function TermsPage() {
             tolerance for sexual or adult content and harassment.
           </li>
           <li>
-            In-person sessions happen in <strong>public places only</strong>, after both people are verified.
-          </li>
-          <li>
             We don&apos;t record or watch sessions by default.
           </li>
           <li>

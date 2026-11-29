@@ -22,7 +22,6 @@ export async function POST(req: Request) {
   const f = new FormReader(await req.formData());
   if (f.isBot()) return redirectTo(req, "/thanks?for=mentor");
 
-  const offersInPerson = f.checked("offers_in_person");
   const record = {
     "Full name": f.text("full_name", { required: true, max: 120, label: "Full name" }),
     Email: f.email("email", { required: true, label: "Email" }),
@@ -44,8 +43,8 @@ export async function POST(req: Request) {
       required: true,
       label: "stage you can guide",
     }),
-    "Offers online": f.checked("offers_online"),
-    "Offers in person": offersInPerson,
+    // Sessions are online only for now.
+    "Offers online": true,
     "Hours per month": f.choice("hours", values(HOURS_PER_MONTH), { required: true, label: "Hours per month" }),
     "Other languages": f.text("languages", { max: 120 }),
     Motivation: f.text("motivation", { required: true, max: 1500, label: "Why you want to mentor" }),
@@ -58,8 +57,6 @@ export async function POST(req: Request) {
     Status: "New",
   };
 
-  if (!record["Offers online"] && !offersInPerson) f.errors.push("Choose online, in person, or both");
-  if (offersInPerson && !record.City) f.errors.push("Tell us which city you could meet mentees in");
   if (!record["Confirms 18+"]) f.errors.push("Mentors must be 18 or older");
   if (!record["Verification consent"]) f.errors.push("Please agree to identity and credential verification");
   if (!record["Privacy consent"]) f.errors.push("Please agree to the privacy notice so we can store your details");

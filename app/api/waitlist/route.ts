@@ -10,7 +10,6 @@ import {
   HEARD_FROM,
   MENTEE_STAGES,
   PROFESSIONS,
-  SESSION_MODES,
   targetYears,
   values,
 } from "@/lib/options";
@@ -54,7 +53,8 @@ export async function POST(req: Request) {
       required: true,
       label: "destination",
     }),
-    "Session preference": f.choice("session_mode", values(SESSION_MODES), { required: true, label: "Session type" }),
+    // Sessions are online only for now.
+    "Session preference": "online",
     City: f.text("city", { max: 80 }),
     "Target year": f.choice("target_year", values(targetYears(new Date().getFullYear() - 1))),
     "Exams taken or planned": f.many("exams", values(EXAMS)),

@@ -100,24 +100,23 @@ export default function HowItWorksPage() {
       <section aria-labelledby="modes-title">
         <Container className="grid gap-6 py-14 md:grid-cols-2 md:py-20">
           <div className="md:col-span-2">
-            <Eyebrow>Online and in person</Eyebrow>
+            <Eyebrow>Online sessions</Eyebrow>
             <H2 id="modes-title" className="mt-3 max-w-3xl">
-              Meet the way that works for you.
+              Meet your mentor from anywhere.
             </H2>
           </div>
           <div className="rounded-3xl border border-slate-200 p-6 md:p-8">
-            <h3 className="text-2xl font-black text-slate-950">Online</h3>
+            <h3 className="text-2xl font-black text-slate-950">1-on-1 video calls</h3>
             <p className="mt-2 text-lg leading-relaxed text-slate-700">
               1-on-1 video calls with a mentor already working in the US, Australia or New Zealand. You see both your
               time and your mentor&apos;s time on every booking.
             </p>
           </div>
           <div className="rounded-3xl border border-slate-200 p-6 md:p-8">
-            <h3 className="text-2xl font-black text-slate-950">In person</h3>
+            <h3 className="text-2xl font-black text-slate-950">Safe and simple</h3>
             <p className="mt-2 text-lg leading-relaxed text-slate-700">
-              Study partners in your home city, or a friendly local when you first arrive abroad. Public places only,
-              both people verified first, and you can share your meetup location with family. In-person sessions are
-              for adults (18+) only.
+              No travel and no cost to get there. Join from your phone, even on a slow connection. Your messages and
+              payments stay on Ment-a-Mentee, so you are protected.
             </p>
           </div>
         </Container>

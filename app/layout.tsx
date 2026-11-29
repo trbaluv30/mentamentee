@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s | Ment-a-Mentee",
   },
   description:
-    "Verified mentors for future doctors, nurses and physiotherapists. Plan your next 5–6 years to study, practise or train in the US, Australia or New Zealand.",
+    "Verified mentors for future doctors, nurses and physiotherapists. Plan your next 5–6 years to study, practice or train in the US, Australia or New Zealand.",
   openGraph: { siteName: "Ment-a-Mentee", type: "website", locale: "en" },
   // Pre-launch: keep the site out of search results until the founder flips this.
   robots: process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true" ? undefined : { index: false, follow: false },
