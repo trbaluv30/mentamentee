@@ -143,7 +143,7 @@ export default async function JoinPage({ searchParams }: Props) {
               hint="Choose all that apply."
               required
               columns={2}
-              options={[...DESTINATIONS, { value: "UNSURE", label: "I'm not sure yet" }]}
+              options={[...DESTINATIONS, { value: "UNSURE", label: "I'm Not Sure Yet" }]}
               defaultValues={corridor?.to}
             />
             <SelectField
