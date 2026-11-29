@@ -82,6 +82,7 @@ const TABLES = [
       text("Timezone"),
       check("Confirms 18+"),
       check("Verification consent"),
+      check("Peer guide acknowledgement"),
       check("Privacy consent"),
       text("Privacy notice version"),
       single("Status", ["New", "Screening call booked", "Verifying", "Verified", "Not a fit"]),

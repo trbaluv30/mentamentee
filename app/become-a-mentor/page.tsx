@@ -15,7 +15,7 @@ import {
   TimezoneInput,
 } from "@/components/fields";
 import { MobileCta } from "@/components/MobileCta";
-import { CheckIcon, Container, Eyebrow, H2, Lead } from "@/components/ui";
+import { CheckIcon, Container, Eyebrow, H2 } from "@/components/ui";
 import {
   DESTINATIONS,
   EXAMS,
@@ -44,6 +44,11 @@ const STEPS = [
   "A 15-minute video call with our founding team.",
   "We check your ID. We also check your student ID, hospital badge or license record.",
   "Sign the mentor agreement. Set up your profile and the times you are free.",
+];
+
+const ACKNOWLEDGEMENTS = [
+  "I understand that Ment-a-Mentee deletes my ID images after checking them.",
+  "I mentor as an independent peer guide. I do not give legal, immigration or medical advice.",
 ];
 
 export default function BecomeAMentorPage() {
@@ -105,10 +110,24 @@ export default function BecomeAMentorPage() {
               </li>
             ))}
           </ol>
-          <Lead className="mt-8 max-w-3xl text-base md:text-lg">
-            We delete ID images after we&apos;ve checked them. You mentor as an independent peer guide, not as a legal,
-            immigration or medical adviser.
-          </Lead>
+          <div
+            role="note"
+            aria-labelledby="ack-title"
+            className="mt-8 max-w-3xl rounded-3xl border-2 border-teal-700 bg-white p-6 md:p-8"
+          >
+            <h3 id="ack-title" className="text-xl font-black tracking-tight text-slate-950 md:text-2xl">
+              Please read and accept
+            </h3>
+            <p className="mt-1 text-base text-slate-700 md:text-lg">You will tick these in your application below.</p>
+            <ul className="mt-5 space-y-4">
+              {ACKNOWLEDGEMENTS.map((a) => (
+                <li key={a} className="flex gap-3 text-lg leading-relaxed text-slate-800">
+                  <CheckIcon className="mt-0.5 h-7 w-7 text-teal-700" />
+                  <span>{a}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Container>
       </section>
 
@@ -199,7 +218,11 @@ export default function BecomeAMentorPage() {
                 I am 18 or older.
               </Checkbox>
               <Checkbox name="consent_verification" required>
-                I agree to identity and credential checks before I can mentor.
+                I agree to identity and credential checks before I can mentor. I understand that Ment-a-Mentee
+                deletes my ID images after checking them.
+              </Checkbox>
+              <Checkbox name="peer_guide_ack" required>
+                I mentor as an independent peer guide. I do not give legal, immigration or medical advice.
               </Checkbox>
               <Checkbox name="consent_privacy" required>
                 I have read the{" "}
