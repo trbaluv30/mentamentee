@@ -31,6 +31,6 @@ export const FRAMEWORK = [
       "How do the residency Match, AHPRA or New Zealand registration work for you?",
       "What should you expect in your first months abroad?",
     ],
-    mentor: "1st-year residents and junior nurses and physios already working in the US, Australia or New Zealand",
+    mentor: "1st-year residents and junior nurses and physios, many working in places like the US, Australia or New Zealand",
   },
 ];

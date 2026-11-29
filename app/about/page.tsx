@@ -79,7 +79,7 @@ const STAGES = [
     years: "Years 5–6",
     stage: "Final year or internship",
     plan: "Internships, US clinical experience, letters of recommendation, residency applications, and registration with AHPRA or a nursing or physio board.",
-    guide: "First-year residents and junior nurses and physios in the US, Australia or New Zealand",
+    guide: "First-year residents and junior nurses and physios, often working in places like the US, Australia or New Zealand",
   },
 ];
 
@@ -317,7 +317,8 @@ export default function AboutPage() {
                   {TAGLINE}
                 </p>
                 <p className="mt-6 text-[17px] leading-relaxed text-slate-700 md:text-lg">
-                  You want to become a doctor, nurse or physiotherapist in the United States, Australia or New Zealand. You
+                  You want to become a doctor, nurse or physiotherapist, and maybe build your life in a place like the
+                  United States, Australia or New Zealand. You
                   might be in Lahore or Lagos, Kathmandu or Cairo, Manila, Bogotá or Kingston. Wherever you are, you
                   deserve to see the whole road before you spend years and your family&apos;s savings on it.
                 </p>
