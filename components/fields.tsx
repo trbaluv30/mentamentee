@@ -324,7 +324,7 @@ function age(){var d=+g('dob_day').value,m=+g('dob_month').value,y=+g('dob_year'
 var t=new Date(),a=t.getFullYear()-y;if(t.getMonth()+1<m||(t.getMonth()+1===m&&t.getDate()<d))a--;return a}
 function run(){var a=age(),minor=a!==null&&a>=${minAge}&&a<${adultAge};
 box.hidden=!minor;for(var i=0;i<req.length;i++)req[i].required=minor;
-note.textContent=a===null?'':a<${minAge}?'You need to be ${minAge} or older to join. Please come back when you turn ${minAge}.':minor?'You are under ${adultAge}, so please add a parent or guardian below.':'';}
+note.textContent=a===null?'':a<${minAge}?'You need to be ${minAge} or older to join. Please come back when you turn ${minAge}.':'';}
 ['dob_day','dob_month','dob_year'].forEach(function(i){g(i).addEventListener('change',run)});run();
 }catch(e){}})();`;
   return <script dangerouslySetInnerHTML={{ __html: js }} />;
