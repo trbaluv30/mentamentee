@@ -41,6 +41,19 @@ summary {
 .hint {
   @apply mt-1 block text-sm text-slate-600;
 }
+/* Fields in a two-column row: push each input to the bottom so inputs line up
+   even when one label has a hint and the other doesn't. */
+.stack {
+  @apply flex flex-col;
+}
+.stack > .field,
+.stack > .stack-end {
+  margin-top: auto;
+}
+.stack > .hint,
+.stack > .label:not(:has(+ .hint)) {
+  margin-bottom: 0.375rem;
+}
 .choice {
   @apply flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-800 has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50;
 }

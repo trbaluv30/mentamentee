@@ -184,7 +184,7 @@ export default function BecomeAMentorPage() {
                 placeholder="Tamil, Armenian, Hindi, Tagalog, Urdu…"
                 maxLength={120}
               />
-              <SelectField name="heard_from" label="How did you hear about us?" options={HEARD_FROM} />
+              <SelectField name="heard_from" label="How did you hear about us?" wide options={HEARD_FROM} />
               <TextArea
                 name="motivation"
                 label="Why do you want to mentor?"
