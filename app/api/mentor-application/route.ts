@@ -49,6 +49,7 @@ export async function POST(req: Request) {
     Timezone: f.text("tz", { max: 60 }),
     "Confirms 18+": f.checked("adult"),
     "Verification consent": f.checked("consent_verification"),
+    "Peer guide acknowledgement": f.checked("peer_guide_ack"),
     "Privacy consent": f.checked("consent_privacy"),
     "Privacy notice version": PRIVACY_VERSION,
     Status: "New",
@@ -56,6 +57,8 @@ export async function POST(req: Request) {
 
   if (!record["Confirms 18+"]) f.errors.push("Mentors must be 18 or older");
   if (!record["Verification consent"]) f.errors.push("Please agree to identity and credential verification");
+  if (!record["Peer guide acknowledgement"])
+    f.errors.push("Please confirm that you mentor as a peer guide, not as a legal, immigration or medical adviser");
   if (!record["Privacy consent"]) f.errors.push("Please agree to the privacy notice so we can store your details");
 
   if (f.errors.length) return backWithError(req, BACK, f.errors);
