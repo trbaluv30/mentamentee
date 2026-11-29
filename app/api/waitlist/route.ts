@@ -17,7 +17,7 @@ import {
 export const runtime = "nodejs";
 
 const TABLE = process.env.AIRTABLE_WAITLIST_TABLE || "Waitlist";
-const PRIVACY_VERSION = "waitlist-draft-2026-11-29";
+const PRIVACY_VERSION = "waitlist-draft-2026-11-29b";
 
 export async function POST(req: Request) {
   const fd = await req.formData();
@@ -44,6 +44,8 @@ export async function POST(req: Request) {
     "Full name": f.text("full_name", { required: true, max: 120, label: "Full name" }),
     Email: f.email("email", { required: true, label: "Email" }),
     WhatsApp: f.phone("whatsapp"),
+    // Optional, adults only. Never shown to mentors.
+    LinkedIn: isMinor ? "" : f.url("linkedin", { host: /(^|\.)linkedin\.com$/i, label: "LinkedIn profile" }),
     "Date of birth": dob.ok ? dob.iso : "",
     "Age at sign-up": age,
     "Age band": age === undefined ? "" : ageBand(age),

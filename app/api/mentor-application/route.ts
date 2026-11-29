@@ -15,7 +15,7 @@ import {
 export const runtime = "nodejs";
 
 const TABLE = process.env.AIRTABLE_MENTORS_TABLE || "Mentor Applications";
-const PRIVACY_VERSION = "waitlist-draft-2026-11-29";
+const PRIVACY_VERSION = "waitlist-draft-2026-11-29b";
 const BACK = "/become-a-mentor";
 
 export async function POST(req: Request) {

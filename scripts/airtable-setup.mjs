@@ -31,6 +31,7 @@ const TABLES = [
       text("Full name"),
       email("Email"),
       phone("WhatsApp"),
+      url("LinkedIn"),
       date("Date of birth"),
       number("Age at sign-up"),
       single("Age band", ["16_17", "18_24", "25_plus"]),
