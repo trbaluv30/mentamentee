@@ -4,6 +4,7 @@
 import type { ReactNode } from "react";
 import { ALL_COUNTRIES, POPULAR_COUNTRIES } from "@/lib/countries";
 import type { Option } from "@/lib/options";
+import { safeErrorMessage } from "@/lib/safe-error";
 
 export function Fieldset({ legend, step, children }: { legend: string; step?: number; children: ReactNode }) {
   return (
@@ -226,7 +227,8 @@ export function TimezoneInput() {
   );
 }
 
-export function FormError({ message }: { message?: string }) {
+export function FormError({ message: raw }: { message?: string }) {
+  const message = safeErrorMessage(raw);
   if (!message) return null;
   return (
     <div role="alert" className="rounded-2xl border-2 border-red-300 bg-red-50 p-4 text-red-900">

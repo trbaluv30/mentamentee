@@ -2,6 +2,7 @@ import { createRecord } from "@/lib/airtable";
 import { ADULT_AGE, MIN_AGE, ageBand, readDob } from "@/lib/age";
 import { CORRIDORS } from "@/lib/corridors";
 import { COUNTRY_CODES } from "@/lib/countries";
+import { guardFormPost } from "@/lib/guard";
 import { FormReader, backWithError, redirectTo } from "@/lib/form";
 import {
   BUDGET_BANDS,
@@ -20,6 +21,8 @@ const TABLE = process.env.AIRTABLE_WAITLIST_TABLE || "Waitlist";
 const PRIVACY_VERSION = "waitlist-draft-2026-11-29b";
 
 export async function POST(req: Request) {
+  const refused = await guardFormPost(req, "waitlist");
+  if (refused) return refused;
   const fd = await req.formData();
   const f = new FormReader(fd);
   // Send people back to the same journey page they started from.

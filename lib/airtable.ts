@@ -29,17 +29,33 @@ export async function createRecord(table: string, fields: Record<string, unknown
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       // typecast lets Airtable add new select options automatically.
-      body: JSON.stringify({ records: [{ fields }], typecast: true }),
+      body: JSON.stringify({ records: [{ fields: neutraliseFormulas(fields) }], typecast: true }),
       cache: "no-store",
       signal: AbortSignal.timeout(10_000),
     });
     if (!res.ok) {
       const body = await res.text();
-      return { ok: false, error: `Airtable ${res.status}: ${body.slice(0, 300)}` };
+      // Log only Airtable's error type, never the body: it can echo back the person's details.
+      let kind = "unknown";
+      try {
+        const err = (JSON.parse(body) as { error?: string | { type?: string } }).error;
+        kind = (typeof err === "string" ? err : err?.type) || kind;
+      } catch {}
+      return { ok: false, error: `Airtable ${res.status} (${kind})` };
     }
     const json = (await res.json()) as { records?: { id: string }[] };
     return { ok: true, id: json.records?.[0]?.id };
   } catch (err) {
     return { ok: false, error: err instanceof Error ? err.message : String(err) };
   }
+}
+
+/**
+ * Stops "formula injection": if someone types =HYPERLINK(...) into a text box and the table is later
+ * exported to CSV and opened in Excel or Google Sheets, it could run as a formula. We put an apostrophe
+ * in front of text that starts with = @ + - tab or return. Phone numbers like "+91 98..." are left alone.
+ */
+function neutraliseFormulas(fields: Record<string, unknown>): Record<string, unknown> {
+  const risky = (v: string) => /^[=@\t\r]/.test(v) || /^[+-](?![\d\s()]+$)/.test(v);
+  return Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, typeof v === "string" && risky(v) ? `'${v}` : v]));
 }

@@ -1,5 +1,6 @@
 import { createRecord } from "@/lib/airtable";
 import { COUNTRY_CODES } from "@/lib/countries";
+import { guardFormPost } from "@/lib/guard";
 import { FormReader, backWithError, redirectTo } from "@/lib/form";
 import {
   DESTINATIONS,
@@ -19,6 +20,8 @@ const PRIVACY_VERSION = "waitlist-draft-2026-11-29b";
 const BACK = "/become-a-mentor";
 
 export async function POST(req: Request) {
+  const refused = await guardFormPost(req, "mentor-application");
+  if (refused) return refused;
   const f = new FormReader(await req.formData());
   if (f.isBot()) return redirectTo(req, "/thanks?for=mentor");
 
