@@ -33,7 +33,7 @@ export default async function JourneyPage({ params }: Props) {
           <Eyebrow>
             For {c.demonym} {c.professionLabel}
           </Eyebrow>
-          <h1 id="journey-title" className="mt-4 max-w-4xl text-4xl font-black leading-[1.04] tracking-tight text-slate-950 md:text-6xl lg:text-7xl">
+          <h1 id="journey-title" className="mt-4 max-w-4xl text-4xl font-display font-semibold leading-[1.04] tracking-tight text-slate-950 md:text-6xl lg:text-7xl">
             {c.headline}.
           </h1>
           <Lead className="mt-6 max-w-2xl">{c.intro}</Lead>
@@ -54,7 +54,7 @@ export default async function JourneyPage({ params }: Props) {
           <ol className="mt-10 grid gap-4 lg:grid-cols-3">
             {c.steps.map((s) => (
               <li key={s.title} className="rounded-3xl border border-slate-200 p-6 md:p-8">
-                <h3 className="text-2xl font-black tracking-tight text-teal-700">{s.title}</h3>
+                <h3 className="text-2xl font-display font-semibold tracking-tight text-teal-700">{s.title}</h3>
                 <p className="mt-3 text-lg leading-relaxed text-slate-700">{s.body}</p>
               </li>
             ))}
@@ -64,7 +64,7 @@ export default async function JourneyPage({ params }: Props) {
 
       <section aria-labelledby="mistakes-title" className="bg-slate-950 text-white">
         <Container className="py-12 md:py-20">
-          <h2 id="mistakes-title" className="max-w-3xl text-3xl font-black leading-[1.08] tracking-tight md:text-5xl">
+          <h2 id="mistakes-title" className="max-w-3xl text-3xl font-display font-semibold leading-[1.08] tracking-tight md:text-5xl">
             Mistakes your mentor will help you avoid.
           </h2>
           <ul className="mt-8 grid gap-4 md:grid-cols-3">
@@ -80,7 +80,7 @@ export default async function JourneyPage({ params }: Props) {
 
       <section aria-labelledby="official-title">
         <Container className="py-12 md:py-16">
-          <h2 id="official-title" className="text-2xl font-black tracking-tight text-slate-950">
+          <h2 id="official-title" className="text-2xl font-display font-semibold tracking-tight text-slate-950">
             Always check the official rules
           </h2>
           <p className="mt-2 max-w-3xl text-lg text-slate-700">
@@ -101,7 +101,7 @@ export default async function JourneyPage({ params }: Props) {
             ))}
           </ul>
           <div className="mt-12 rounded-3xl bg-teal-700 p-8 text-center text-white md:p-12">
-            <p className="text-3xl font-black tracking-tight md:text-4xl">Your mentor for this journey is waiting.</p>
+            <p className="text-3xl font-display font-semibold tracking-tight md:text-4xl">Your mentor for this journey is waiting.</p>
             <Cta href={joinHref} variant="light" className="mt-6">
               Join the waitlist
             </Cta>

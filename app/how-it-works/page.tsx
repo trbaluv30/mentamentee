@@ -34,7 +34,7 @@ export default function HowItWorksPage() {
       <section aria-labelledby="hiw-title" className="bg-gradient-to-b from-teal-50 to-white">
         <Container className="py-12 md:py-20">
           <Eyebrow>How it works</Eyebrow>
-          <h1 id="hiw-title" className="mt-4 max-w-4xl text-4xl font-black leading-[1.04] tracking-tight text-slate-950 md:text-6xl lg:text-7xl">
+          <h1 id="hiw-title" className="mt-4 max-w-4xl text-4xl font-display font-semibold leading-[1.04] tracking-tight text-slate-950 md:text-6xl lg:text-7xl">
             See your next six years before you live them.
           </h1>
           <Lead className="mt-6 max-w-2xl">
@@ -51,12 +51,12 @@ export default function HowItWorksPage() {
               <li key={f.years} className="grid gap-6 rounded-3xl border border-slate-200 p-6 md:p-10 lg:grid-cols-[1fr_1.4fr]">
                 <div>
                   <span className="text-sm font-bold uppercase tracking-[0.14em] text-slate-500">Stage {i + 1}</span>
-                  <h2 className="mt-1 text-4xl font-black tracking-tight text-teal-700 md:text-5xl">{f.years}</h2>
+                  <h2 className="mt-1 text-4xl font-display font-semibold tracking-tight text-teal-700 md:text-5xl">{f.years}</h2>
                   <p className="mt-2 text-xl font-bold text-slate-950">{f.stage}</p>
                   <p className="mt-3 text-lg leading-relaxed text-slate-700">{f.you}</p>
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-slate-950">Questions you&apos;ll answer</h3>
+                  <h3 className="text-lg font-display font-semibold text-slate-950">Questions you&apos;ll answer</h3>
                   <ul className="mt-3 space-y-3">
                     {f.topics.map((t) => (
                       <li key={t} className="flex gap-3 text-lg leading-relaxed text-slate-800">
@@ -85,7 +85,7 @@ export default function HowItWorksPage() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
             {SESSIONS.map((s) => (
               <div key={s.name} className="rounded-3xl bg-white p-6 ring-1 ring-slate-200 md:p-8">
-                <h3 className="text-2xl font-black tracking-tight text-slate-950">{s.name}</h3>
+                <h3 className="text-2xl font-display font-semibold tracking-tight text-slate-950">{s.name}</h3>
                 <p className="mt-2 text-lg leading-relaxed text-slate-700">{s.body}</p>
               </div>
             ))}
@@ -106,14 +106,14 @@ export default function HowItWorksPage() {
             </H2>
           </div>
           <div className="rounded-3xl border border-slate-200 p-6 md:p-8">
-            <h3 className="text-2xl font-black text-slate-950">1-on-1 video calls</h3>
+            <h3 className="text-2xl font-display font-semibold text-slate-950">1-on-1 video calls</h3>
             <p className="mt-2 text-lg leading-relaxed text-slate-700">
               1-on-1 video calls with a mentor a few years ahead of you. Many of our mentors now work abroad, in places
               like the US, Australia or New Zealand. You see both your time and your mentor&apos;s time on every booking.
             </p>
           </div>
           <div className="rounded-3xl border border-slate-200 p-6 md:p-8">
-            <h3 className="text-2xl font-black text-slate-950">Online only</h3>
+            <h3 className="text-2xl font-display font-semibold text-slate-950">Online only</h3>
             <p className="mt-2 text-lg leading-relaxed text-slate-700">
               Every session happens on our platform. We do not set up, check or watch in-person meetings. If you
               choose to meet someone in person, that is your own choice and your own risk. Paid mentoring must still
@@ -125,7 +125,7 @@ export default function HowItWorksPage() {
 
       <section aria-labelledby="now-title" className="bg-slate-950 text-white">
         <Container className="py-14 text-center md:py-20">
-          <h2 id="now-title" className="mx-auto max-w-3xl text-3xl font-black leading-[1.08] tracking-tight md:text-5xl">
+          <h2 id="now-title" className="mx-auto max-w-3xl text-3xl font-display font-semibold leading-[1.08] tracking-tight md:text-5xl">
             We&apos;re opening with a small group of verified mentors.
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-300 md:text-xl">

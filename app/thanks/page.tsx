@@ -12,7 +12,7 @@ export default async function ThanksPage({ searchParams }: Props) {
     <section className="bg-gradient-to-b from-teal-50 to-white">
       <Container className="max-w-3xl py-16 text-center md:py-28">
         <Eyebrow>{mentor ? "Application received" : "You're on the list"}</Eyebrow>
-        <h1 className="mt-4 text-4xl font-black leading-[1.04] tracking-tight text-slate-950 md:text-6xl">
+        <h1 className="mt-4 text-4xl font-display font-semibold leading-[1.04] tracking-tight text-slate-950 md:text-6xl">
           {mentor ? "Thank you. You're going to change someone's path." : "You've taken your first step."}
         </h1>
         <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-slate-700 md:text-xl">

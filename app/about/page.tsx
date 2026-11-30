@@ -176,7 +176,7 @@ function SectionHeading({ id, eyebrow, title }: { id: string; eyebrow: string; t
   return (
     <header className="mb-8 md:mb-10">
       <p className="text-sm font-bold uppercase tracking-[0.15em] text-teal-700">{eyebrow}</p>
-      <h2 id={id} className="font-display mt-2 text-3xl font-black leading-[1.05] tracking-tight text-slate-900 md:text-5xl">
+      <h2 id={id} className="mt-2 text-3xl font-display font-semibold leading-[1.05] tracking-tight text-slate-900 md:text-5xl">
         {title}
       </h2>
     </header>
@@ -204,7 +204,7 @@ function Cta({ href, children, primary }: { href: string; children: ReactNode; p
 function FounderNoteWarm() {
   return (
     <>
-      <h2 id="founder-title" className="font-display text-3xl font-black leading-tight tracking-tight text-slate-900 md:text-5xl">
+      <h2 id="founder-title" className="text-3xl font-display font-semibold leading-tight tracking-tight text-slate-900 md:text-5xl">
         How this started: with my sister
       </h2>
       <div className="mt-6 space-y-5 text-[17px] leading-relaxed text-slate-700 md:text-lg">
@@ -247,7 +247,7 @@ function FounderNoteWarm() {
 function FounderNoteProfessional() {
   return (
     <>
-      <h2 id="founder-title" className="font-display text-3xl font-black leading-tight tracking-tight text-slate-900 md:text-5xl">
+      <h2 id="founder-title" className="text-3xl font-display font-semibold leading-tight tracking-tight text-slate-900 md:text-5xl">
         A note from our founder
       </h2>
       <div className="mt-6 space-y-5 text-[17px] leading-relaxed text-slate-700 md:text-lg">
@@ -304,7 +304,7 @@ export default function AboutPage() {
             <p className="text-sm font-bold uppercase tracking-[0.15em] text-teal-700">About Ment-a-Mentee</p>
             <h1
               id="hero-title"
-              className="font-display mt-4 max-w-5xl text-[2.5rem] font-black leading-[1.02] tracking-tight text-slate-900 md:text-[3.5rem] lg:text-[4.75rem]"
+              className="mt-4 max-w-5xl text-[2.5rem] font-display font-semibold leading-[1.02] tracking-tight text-slate-900 md:text-[3.5rem] lg:text-[4.75rem]"
             >
               {HERO_LINE}
             </h1>
@@ -342,7 +342,7 @@ export default function AboutPage() {
               <ol aria-hidden="true" className="hidden gap-4 lg:grid">
                 {STAGES.map((s, i) => (
                   <li key={s.years} className="flex items-center gap-4 rounded-2xl border border-teal-100 bg-white p-5 shadow-sm">
-                    <span className="font-display flex h-12 w-12 flex-none items-center justify-center rounded-full bg-teal-700 text-lg font-black text-white">
+                    <span className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-teal-700 text-lg font-display font-semibold text-white">
                       {i + 1}
                     </span>
                     <span>
@@ -410,7 +410,7 @@ export default function AboutPage() {
             <h2 id="ambition-title" className="text-sm font-semibold uppercase tracking-wider text-teal-200">
               Where we&apos;re headed
             </h2>
-            <p className="font-display mt-4 text-3xl font-black leading-tight tracking-tight md:text-5xl">{AMBITION}</p>
+            <p className="mt-4 text-3xl font-display font-semibold leading-tight tracking-tight md:text-5xl">{AMBITION}</p>
             <p className="mx-auto mt-5 max-w-2xl text-lg text-teal-100">
               For you, “premium” means the quality and trust of your experience, never a price that shuts you out.
             </p>
@@ -425,7 +425,7 @@ export default function AboutPage() {
               {VALUES.map((v, i) => (
                 <li key={v.title} className="rounded-2xl border border-slate-200 p-6">
                   <p className="text-sm font-bold text-teal-700">{String(i + 1).padStart(2, "0")}</p>
-                  <h3 className="font-display mt-2 text-2xl font-black leading-tight tracking-tight text-slate-900">
+                  <h3 className="mt-2 text-2xl font-display font-semibold leading-tight tracking-tight text-slate-900">
                     {v.promise}
                   </h3>
                   <p className="mt-1 text-sm font-semibold uppercase tracking-wide text-slate-500">{v.title}</p>
@@ -576,7 +576,7 @@ export default function AboutPage() {
         {/* ── Closing CTA ── */}
         <section aria-labelledby="cta-title">
           <div className="mx-auto max-w-4xl px-4 py-12 text-center md:py-16">
-            <h2 id="cta-title" className="font-display text-3xl font-black leading-[1.05] tracking-tight text-slate-900 md:text-5xl">
+            <h2 id="cta-title" className="text-3xl font-display font-semibold leading-[1.05] tracking-tight text-slate-900 md:text-5xl">
               {HERO_LINE}
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-[17px] text-slate-700">

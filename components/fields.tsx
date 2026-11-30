@@ -12,11 +12,11 @@ export function Fieldset({ legend, step, children }: { legend: string; step?: nu
       <legend className="sr-only">{legend}</legend>
       <div aria-hidden="true" className="flex items-center gap-3">
         {step !== undefined && (
-          <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-slate-950 text-base font-black text-white">
+          <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-slate-950 text-base font-display font-semibold text-white">
             {step}
           </span>
         )}
-        <span className="text-xl font-black tracking-tight text-slate-950 md:text-2xl">{legend}</span>
+        <span className="text-xl font-display font-semibold tracking-tight text-slate-950 md:text-2xl">{legend}</span>
       </div>
       <div className="mt-6 grid gap-6 md:grid-cols-2">{children}</div>
     </fieldset>
@@ -242,7 +242,7 @@ export function SubmitButton({ children }: { children: ReactNode }) {
   return (
     <button
       type="submit"
-      className="inline-flex min-h-[60px] w-full items-center justify-center rounded-full bg-teal-700 px-8 text-xl font-black text-white hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-600/40 sm:w-auto"
+      className="inline-flex min-h-[60px] w-full items-center justify-center rounded-full bg-teal-700 px-8 text-xl font-bold text-white hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-600/40 sm:w-auto"
     >
       {children}
     </button>

@@ -1,13 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { body, display } from "./fonts";
 import "./globals.css";
-
-// One bold display face for big headlines, self-hosted by Next.js (no request to Google at runtime).
-// Body text stays on system fonts to keep pages light on slow mobile networks.
-const display = Archivo({ subsets: ["latin"], weight: ["800", "900"], display: "swap", variable: "--font-archivo" });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mentamentee.com";
 
@@ -32,7 +28,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={display.variable}>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="min-h-dvh bg-white font-sans text-slate-800 antialiased">
         <a
           href="#main"

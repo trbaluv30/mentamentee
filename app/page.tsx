@@ -53,7 +53,7 @@ export default function HomePage() {
           <Eyebrow>For future doctors, nurses and physiotherapists</Eyebrow>
           <h1
             id="hero-title"
-            className="mt-4 max-w-5xl text-[2.6rem] font-black leading-[1.02] tracking-tight text-slate-950 sm:text-6xl md:text-7xl xl:text-8xl"
+            className="mt-4 max-w-5xl text-[2.6rem] font-display font-semibold leading-[1.02] tracking-tight text-slate-950 sm:text-6xl md:text-7xl xl:text-8xl"
           >
             Your dream career in health starts with a mentor,{" "}
             <span className="text-teal-700">now and here.</span>
@@ -82,13 +82,13 @@ export default function HomePage() {
       {/* ── The problem, stated plainly ── */}
       <section aria-labelledby="mistakes-title" className="bg-slate-950 text-white">
         <Container className="py-14 md:py-20">
-          <h2 id="mistakes-title" className="max-w-4xl text-3xl font-black leading-[1.08] tracking-tight md:text-5xl">
+          <h2 id="mistakes-title" className="max-w-4xl text-3xl font-display font-semibold leading-[1.08] tracking-tight md:text-5xl">
             You only get one shot at the big decisions. <span className="text-teal-300">Make them with someone who&apos;s been there.</span>
           </h2>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {MISTAKES.map((m) => (
               <div key={m.big} className="rounded-3xl bg-white/5 p-6 ring-1 ring-white/10">
-                <p className="text-2xl font-black md:text-3xl">{m.big}</p>
+                <p className="text-2xl font-display font-semibold md:text-3xl">{m.big}</p>
                 <p className="mt-2 text-lg leading-relaxed text-slate-300">{m.body}</p>
               </div>
             ))}
@@ -106,8 +106,8 @@ export default function HomePage() {
           <ol className="mt-10 grid gap-6 md:grid-cols-3">
             {STEPS.map((s, i) => (
               <li key={s.title} className="rounded-3xl border border-slate-200 p-6 md:p-8">
-                <span className="text-6xl font-black leading-none text-teal-700 md:text-7xl">{i + 1}</span>
-                <h3 className="mt-4 text-xl font-black tracking-tight text-slate-950 md:text-2xl">{s.title}</h3>
+                <span className="text-6xl font-display font-semibold leading-none text-teal-700 md:text-7xl">{i + 1}</span>
+                <h3 className="mt-4 text-xl font-display font-semibold tracking-tight text-slate-950 md:text-2xl">{s.title}</h3>
                 <p className="mt-2 text-lg leading-relaxed text-slate-700">{s.body}</p>
               </li>
             ))}
@@ -125,7 +125,7 @@ export default function HomePage() {
           <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {FRAMEWORK.map((f) => (
               <article key={f.years} className="flex flex-col rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200 md:p-8">
-                <p className="text-4xl font-black tracking-tight text-teal-700">{f.years}</p>
+                <p className="text-4xl font-display font-semibold tracking-tight text-teal-700">{f.years}</p>
                 <h3 className="mt-1 text-lg font-bold text-slate-950">{f.stage}</h3>
                 <p className="mt-3 text-lg leading-relaxed text-slate-700">{f.you}</p>
                 <p className="mt-auto border-t border-slate-100 pt-4 text-[15px] text-slate-600">
@@ -155,7 +155,7 @@ export default function HomePage() {
                   href={`/journeys/${c.slug}`}
                   className="group flex h-full min-h-[96px] flex-col justify-center rounded-3xl border-2 border-slate-200 p-5 hover:border-teal-600"
                 >
-                  <span className="text-xl font-black tracking-tight text-slate-950">
+                  <span className="text-xl font-display font-semibold tracking-tight text-slate-950">
                     {c.fromName.replace(/^the /, "")} → {c.to.map((t) => ({ US: "US", AU: "Australia", NZ: "New Zealand" })[t]).join(" / ")}
                   </span>
                   <span className="mt-1 text-[15px] capitalize text-slate-600 group-hover:text-teal-800">{c.profession} →</span>
@@ -167,7 +167,7 @@ export default function HomePage() {
                 href="/join"
                 className="flex h-full min-h-[96px] flex-col justify-center rounded-3xl bg-slate-950 p-5 text-white hover:bg-slate-800"
               >
-                <span className="text-xl font-black tracking-tight">From somewhere else?</span>
+                <span className="text-xl font-display font-semibold tracking-tight">From somewhere else?</span>
                 <span className="mt-1 text-[15px] text-slate-300">
                   Africa, the Middle East, Latin America, the Caribbean: you&apos;re welcome too →
                 </span>
@@ -189,7 +189,7 @@ export default function HomePage() {
               <div key={t.title} className="flex gap-4 rounded-3xl bg-white p-6 ring-1 ring-slate-200 md:p-8">
                 <CheckIcon className="h-8 w-8 text-teal-600" />
                 <div>
-                  <h3 className="text-xl font-black tracking-tight text-slate-950">{t.title}</h3>
+                  <h3 className="text-xl font-display font-semibold tracking-tight text-slate-950">{t.title}</h3>
                   <p className="mt-2 text-lg leading-relaxed text-slate-700">{t.body}</p>
                 </div>
               </div>
@@ -203,7 +203,7 @@ export default function HomePage() {
         <Container className="grid gap-8 py-14 md:py-20 lg:grid-cols-[1.4fr_1fr] lg:items-center">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.14em] text-teal-200">For mentors</p>
-            <h2 id="mentor-title" className="mt-3 text-3xl font-black leading-[1.08] tracking-tight md:text-5xl">
+            <h2 id="mentor-title" className="mt-3 text-3xl font-display font-semibold leading-[1.08] tracking-tight md:text-5xl">
               You made it. Now help the next student make it too.
             </h2>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-teal-50 md:text-xl">
@@ -212,7 +212,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className="rounded-3xl bg-white/10 p-6 ring-1 ring-white/20 md:p-8">
-            <p className="text-2xl font-black">Founding mentor offer</p>
+            <p className="text-2xl font-display font-semibold">Founding mentor offer</p>
             <p className="mt-2 text-lg text-teal-50">
               Be one of our first 20 verified mentors and keep 100% of your fee on your first 5 paid sessions.
             </p>
