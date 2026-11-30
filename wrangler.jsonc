@@ -14,5 +14,14 @@
       "service": "mentamentee"
     }
   ],
+  // Per-IP limit for the two sign-up forms (see lib/guard.ts). 10 tries a minute, because
+  // many mobile users share one carrier IP. namespace_id is any number unique to this account.
+  "ratelimits": [
+    {
+      "name": "FORM_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 10, "period": 60 }
+    }
+  ],
   "observability": { "enabled": true }
 }
