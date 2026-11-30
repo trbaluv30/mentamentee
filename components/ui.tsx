@@ -17,7 +17,7 @@ export function H2({ id, children, className = "" }: { id?: string; children: Re
   return (
     <h2
       id={id}
-      className={`text-3xl font-black leading-[1.08] tracking-tight text-slate-950 md:text-5xl ${className}`}
+      className={`text-3xl font-display font-semibold leading-[1.08] tracking-tight text-slate-950 md:text-5xl ${className}`}
     >
       {children}
     </h2>

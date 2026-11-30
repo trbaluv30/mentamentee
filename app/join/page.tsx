@@ -43,7 +43,7 @@ export default async function JoinPage({ searchParams }: Props) {
     <section aria-labelledby="join-title" className="bg-slate-50">
       <Container className="max-w-3xl py-10 md:py-16">
         <Eyebrow>Join the waitlist · free</Eyebrow>
-        <h1 id="join-title" className="mt-3 text-4xl font-black leading-[1.04] tracking-tight text-slate-950 md:text-6xl">
+        <h1 id="join-title" className="mt-3 text-4xl font-display font-semibold leading-[1.04] tracking-tight text-slate-950 md:text-6xl">
           Tell us about your dream.
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-slate-700 md:text-xl">

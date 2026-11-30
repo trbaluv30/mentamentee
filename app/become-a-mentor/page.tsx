@@ -57,7 +57,7 @@ export default function BecomeAMentorPage() {
       <section aria-labelledby="mentor-title" className="bg-teal-800 text-white">
         <Container className="py-12 md:py-20">
           <p className="text-sm font-bold uppercase tracking-[0.14em] text-teal-200">For mentors</p>
-          <h1 id="mentor-title" className="mt-4 max-w-4xl text-4xl font-black leading-[1.04] tracking-tight md:text-6xl lg:text-7xl">
+          <h1 id="mentor-title" className="mt-4 max-w-4xl text-4xl font-display font-semibold leading-[1.04] tracking-tight md:text-6xl lg:text-7xl">
             You walked this path. Now help the next student walk it.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-teal-50 md:text-xl">
@@ -65,7 +65,7 @@ export default function BecomeAMentorPage() {
             abroad? Your last few years are exactly what the next student needs to hear.
           </p>
           <div className="mt-8 max-w-xl rounded-3xl bg-white/10 p-6 ring-1 ring-white/20">
-            <p className="text-2xl font-black">Founding mentor offer</p>
+            <p className="text-2xl font-display font-semibold">Founding mentor offer</p>
             <p className="mt-2 text-lg text-teal-50">
               Be one of our first 20 verified mentors and keep 100% of your fee on your first 5 paid sessions.
             </p>
@@ -88,7 +88,7 @@ export default function BecomeAMentorPage() {
             {WHY.map((w) => (
               <div key={w.title} className="rounded-3xl border border-slate-200 p-6">
                 <CheckIcon className="h-8 w-8 text-teal-600" />
-                <h3 className="mt-3 text-xl font-black tracking-tight text-slate-950">{w.title}</h3>
+                <h3 className="mt-3 text-xl font-display font-semibold tracking-tight text-slate-950">{w.title}</h3>
                 <p className="mt-2 text-lg leading-relaxed text-slate-700">{w.body}</p>
               </div>
             ))}
@@ -105,7 +105,7 @@ export default function BecomeAMentorPage() {
           <ol className="mt-8 grid gap-4 md:grid-cols-2">
             {STEPS.map((s, i) => (
               <li key={s} className="flex gap-4 rounded-3xl bg-white p-6 ring-1 ring-slate-200">
-                <span className="text-4xl font-black leading-none text-teal-700">{i + 1}</span>
+                <span className="text-4xl font-display font-semibold leading-none text-teal-700">{i + 1}</span>
                 <span className="text-lg leading-relaxed text-slate-800">{s}</span>
               </li>
             ))}
@@ -115,7 +115,7 @@ export default function BecomeAMentorPage() {
             aria-labelledby="ack-title"
             className="mt-8 max-w-3xl rounded-3xl border-2 border-teal-700 bg-white p-6 md:p-8"
           >
-            <h3 id="ack-title" className="text-xl font-black tracking-tight text-slate-950 md:text-2xl">
+            <h3 id="ack-title" className="text-xl font-display font-semibold tracking-tight text-slate-950 md:text-2xl">
               Please read and accept
             </h3>
             <p className="mt-1 text-base text-slate-700 md:text-lg">You will tick these in your application below.</p>

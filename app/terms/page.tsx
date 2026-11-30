@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Terms (draft)" };
 export default function TermsPage() {
   return (
     <Container className="max-w-3xl py-10 md:py-16">
-      <h1 className="text-4xl font-black tracking-tight text-slate-950 md:text-5xl">Terms of Service</h1>
+      <h1 className="text-4xl font-display font-semibold tracking-tight text-slate-950 md:text-5xl">Terms of Service</h1>
       <p className="mt-2 text-slate-600">Draft v0.5 · Waitlist stage</p>
       <div className="mt-6">
         <DraftBanner>

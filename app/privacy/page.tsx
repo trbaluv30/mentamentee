@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Privacy notice (draft)" };
 export default function PrivacyPage() {
   return (
     <Container className="max-w-3xl py-10 md:py-16">
-      <h1 className="text-4xl font-black tracking-tight text-slate-950 md:text-5xl">Privacy notice</h1>
+      <h1 className="text-4xl font-display font-semibold tracking-tight text-slate-950 md:text-5xl">Privacy notice</h1>
       <p className="mt-2 text-slate-600">Draft · Waitlist stage · Version waitlist-draft-2026-11-29b</p>
       <div className="mt-6">
         <DraftBanner>
