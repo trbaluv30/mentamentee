@@ -1,0 +1,28 @@
+# Ment-a-Mentee
+
+> Ment-a-Mentee connects students and early-career health workers with verified mentors who have already made the same journey. We focus on medicine, nursing and physiotherapy. Most mentees come from India, Pakistan, Bangladesh, Nepal, Sri Lanka and the Philippines. Mentors trained or work in the United States, Australia and New Zealand.
+
+Mentors give peer guidance only. This is not legal, immigration, visa, financial or medical advice. For official rules, check the official bodies, such as ECFMG, USMLE, NCSBN (NCLEX), AHPRA, the Australian Medical Council (AMC), the Medical Council of New Zealand, FSBPT (NPTE), and the Physiotherapy Boards of Australia and New Zealand.
+
+All sessions are online video calls. Ment-a-Mentee does not set up in-person meetings.
+
+Status: pre-launch. We are building a free waitlist and checking our first mentors. Paid sessions are not open yet.
+
+## Start here
+- [Home and FAQ](https://mentamentee.com/#faq): Plain answers about who it is for, how mentors are checked, cost, and what mentors can and cannot help with.
+- [How it works](https://mentamentee.com/how-it-works): The 5–6 Year Framework. Years 1–2: choosing a school, the full budget, and English tests (IELTS or OET). Years 3–4: licensing exams (such as USMLE Step 1, AMC MCQ, NCLEX-RN or NPTE) and clinical work. Years 5–6: electives, letters of recommendation, and the residency Match or board registration.
+- [Join the waitlist](https://mentamentee.com/join): Free sign-up for mentees, with a short 5-Year Roadmap form.
+- [Become a mentor](https://mentamentee.com/become-a-mentor): Apply to mentor. We check each mentor's government ID and their university, hospital or license records before they get the Verified badge.
+
+## Journeys
+- [India: MBBS to US residency](https://mentamentee.com/journeys/india-medicine-us)
+- [Pakistan: MBBS to US residency](https://mentamentee.com/journeys/pakistan-medicine-us)
+- [Philippines: BSN to nursing in Australia](https://mentamentee.com/journeys/philippines-nursing-australia)
+- [Sri Lanka: medicine to Australia or New Zealand](https://mentamentee.com/journeys/sri-lanka-medicine-australia-nz)
+- [Nepal: BPT to physiotherapy in New Zealand](https://mentamentee.com/journeys/nepal-physiotherapy-nz)
+
+## About and contact
+- [About us](https://mentamentee.com/about)
+- [Terms (draft summary)](https://mentamentee.com/terms)
+- [Privacy notice](https://mentamentee.com/privacy)
+- Email: hello@mentamentee.com

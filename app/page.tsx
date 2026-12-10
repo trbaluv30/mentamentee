@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MobileCta } from "@/components/MobileCta";
 import { CheckIcon, Container, Cta, Eyebrow, H2, Lead } from "@/components/ui";
 import { CORRIDORS } from "@/lib/corridors";
+import { FAQS } from "@/lib/faq";
 import { FRAMEWORK } from "@/lib/framework";
 
 const MISTAKES = [
@@ -219,6 +220,29 @@ export default function HomePage() {
             <Cta href="/become-a-mentor" variant="light" className="mt-6 w-full">
               Apply to mentor
             </Cta>
+          </div>
+        </Container>
+      </section>
+
+      {/* ── FAQ ── plain <details>, so answers are in the HTML and work without JavaScript. */}
+      <section id="faq" aria-labelledby="faq-title">
+        <Container className="py-14 md:py-24">
+          <Eyebrow>Questions</Eyebrow>
+          <H2 id="faq-title" className="mt-3 max-w-3xl">
+            Your questions, answered.
+          </H2>
+          <div className="mt-10 grid gap-3 lg:grid-cols-2 lg:items-start">
+            {FAQS.map((f) => (
+              <details key={f.q} className="group rounded-3xl border-2 border-slate-200 open:border-teal-600">
+                <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 p-5 text-lg font-bold text-slate-950 md:text-xl [&::-webkit-details-marker]:hidden">
+                  <h3>{f.q}</h3>
+                  <span aria-hidden="true" className="flex-none text-2xl leading-none text-teal-700 transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="px-5 pb-5 text-lg leading-relaxed text-slate-700">{f.a}</p>
+              </details>
+            ))}
           </div>
         </Container>
       </section>
