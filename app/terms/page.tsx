@@ -5,7 +5,7 @@ import { Container, DraftBanner } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Terms (draft)" };
 
-// Source: legal/02-terms-of-service-DRAFT.md v0.5 (plain-English summary only).
+// Source: legal/02-terms-of-service-DRAFT.md v0.6 (plain-English summary only).
 // The full Terms are under attorney review (launch plan LEG-03/LEG-04) and must be
 // published here before the first paid session.
 
@@ -13,7 +13,7 @@ export default function TermsPage() {
   return (
     <Container className="max-w-3xl py-10 md:py-16">
       <h1 className="text-4xl font-display font-semibold tracking-tight text-slate-950 md:text-5xl">Terms of Service</h1>
-      <p className="mt-2 text-slate-600">Draft v0.5 · Waitlist stage</p>
+      <p className="mt-2 text-slate-600">Draft v0.6 · Waitlist stage</p>
       <div className="mt-6">
         <DraftBanner>
           These Terms are a draft under legal review. Right now Ment-a-Mentee only runs a free waitlist and mentor
@@ -43,18 +43,38 @@ export default function TermsPage() {
           </li>
           <li>
             You must be <strong>16 or older</strong>. If you are <strong>16 or 17</strong>, a parent or guardian must
-            agree to the Terms, and your sessions are <strong>online only</strong>.
+            check their own ID, show they are your parent, agree to the Terms and pay for your first booking. Your
+            sessions are <strong>online only</strong>.
           </li>
           <li>
-            The price you see at checkout is the <strong>total price</strong>, including our Platform &amp;
-            Verification Fee.
+            <strong>Everyone is ID-checked.</strong> Before you book or message a mentor, you show a government ID and
+            take a live selfie. The check is free. Its cost is part of our Platform &amp; Service Fee.
           </li>
           <li>
-            Payments are held until <strong>24 hours after the session</strong> so problems can be reported. Cancel{" "}
-            <strong>24 hours or more</strong> before a session for a refund of the session price.
+            When you sign up, you confirm your <strong>mobile number</strong> with a code by WhatsApp or SMS.{" "}
+            <strong>Mentors never see your phone number or email.</strong>
           </li>
           <li>
-            Keep messages and payments <strong>on the platform</strong>.
+            Before you book, you see a mentor&apos;s <strong>first name and last initial</strong>. You see their{" "}
+            <strong>full name and LinkedIn</strong> after you book and pay.
+          </li>
+          <li>
+            The price you see at checkout is the <strong>total price</strong>, including our Platform &amp; Service
+            Fee.
+          </li>
+          <li>
+            Your bank will ask you to confirm each card payment. Your statement will show{" "}
+            <strong>MENTAMENTEE</strong>.
+          </li>
+          <li>
+            Payments are held until <strong>at least 24 hours after the session</strong> so problems can be reported.
+            Cancel <strong>24 hours or more</strong> before a session for a refund of the session price. If something
+            goes wrong, <strong>contact us before your bank</strong>. We aim to reply within 24 hours.
+          </li>
+          <li>
+            Keep messages and payments <strong>on the platform</strong>. You may share your phone number or email{" "}
+            <strong>only during a paid video session, and only if you want to</strong>.{" "}
+            <strong>Users under 18 must never share them.</strong>
           </li>
           <li>
             In online sessions: camera on, face visible, clear audio, stable connection, professional manner. Zero

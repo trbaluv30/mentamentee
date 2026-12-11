@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <Container className="max-w-3xl py-10 md:py-16">
       <h1 className="text-4xl font-display font-semibold tracking-tight text-slate-950 md:text-5xl">Privacy notice</h1>
-      <p className="mt-2 text-slate-600">Draft · Waitlist stage · Version waitlist-draft-2026-12-11b</p>
+      <p className="mt-2 text-slate-600">Draft · Waitlist stage · Version waitlist-draft-2026-12-11c</p>
       <div className="mt-6">
         <DraftBanner>
           This notice is a draft under legal review. It covers the waitlist and mentor applications only. A full privacy
@@ -54,8 +54,8 @@ export default function PrivacyPage() {
         </ul>
         <p>
           Please don&apos;t send us health information, government ID numbers or other sensitive details. We don&apos;t
-          ask for ID documents on this website; we collect those later, through a secure verification provider, only
-          for mentors and for bookings.
+          ask for ID documents on this website. We collect them later, through a secure ID check provider, from
+          mentors and from mentees before their first booking or message.
         </p>
 
         <h2>Why we use it</h2>
@@ -97,6 +97,33 @@ export default function PrivacyPage() {
           anyone else. Later, when you check your ID before a booking, we compare it with your ID.
         </p>
         <p>Our team may see your budget range. Mentors never see it.</p>
+
+        <h2>When bookings open</h2>
+        <p>
+          The booking app is not live yet. When it opens, we will ask for more, and we will show you a full privacy
+          notice first. Here is what we plan:
+        </p>
+        <ul>
+          <li>
+            <strong>Mobile number.</strong> You confirm it with a code by WhatsApp or SMS. We use it for sign-in codes,
+            reminders and safety. Mentors never see it.
+          </li>
+          <li>
+            <strong>ID check for everyone.</strong> Before you book or message a mentor, you show a government ID and
+            take a live selfie. An ID check company (Didit) does the check. We ask for your consent before the selfie.
+            We keep only the result, your name and date of birth, and a coded copy of your ID number that cannot be
+            turned back into the number. We do not keep your ID photos or selfie. We never ask for Aadhaar. The check
+            is free.
+          </li>
+          <li>
+            <strong>Under 18.</strong> Your parent or guardian checks their own ID and shows a document that proves
+            they are your parent. We delete that document after we check it.
+          </li>
+          <li>
+            <strong>Payments.</strong> To stop fraud and answer bank disputes, we keep payment and session records
+            (such as your IP address and when you joined a session) for 18 months.
+          </li>
+        </ul>
 
         <h2>Who we share it with</h2>
         <p>
