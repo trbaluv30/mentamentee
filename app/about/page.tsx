@@ -14,6 +14,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { MobileCta } from "@/components/MobileCta";
+import { tamil } from "../fonts";
 
 
 export const metadata: Metadata = {
@@ -151,6 +152,33 @@ const MATCH_LAYERS = [
     tag: "Coming next",
     body: "Inspired by kidney exchange, we're designing ways for you to swap what you know with peers (for example, your OET tips for their USMLE help) and for donated scholarship sessions to start chains of students helping students.",
   },
+];
+
+// The motto in the languages of our mentees. Script text exactly as the founder supplied it.
+// Not yet checked by native speakers: get each line reviewed before launch.
+const MOTTO_TRANSLATIONS: { name: string; lang: string; dir?: "rtl"; text: string }[] = [
+  { name: "Hindi", lang: "hi", text: "डर केवल अज्ञान है" },
+  { name: "Urdu", lang: "ur", dir: "rtl", text: "خوف محض لاعلمی ہے" },
+  { name: "Punjabi", lang: "pa", text: "ਡਰ ਸਿਰਫ਼ ਅਗਿਆਨਤਾ ਹੈ" },
+  { name: "Gujarati", lang: "gu", text: "ડર માત્ર અજ્ઞાન છે" },
+  { name: "Telugu", lang: "te", text: "భయం కేవలం అజ్ఞానం మాత్రమే" },
+  { name: "Malayalam", lang: "ml", text: "ഭയം എന്നത് അറിവില്ലായ്മയാണ്" },
+  { name: "Kannada", lang: "kn", text: "ಭಯ ಎಂಬುದು ಕೇವಲ ಅಜ್ಞಾನ" },
+  { name: "Bangla", lang: "bn", text: "ভয় কেবল অজ্ঞতা মাত্র" },
+  { name: "Nepali", lang: "ne", text: "डर केवल अज्ञानता हो" },
+  { name: "Sinhala", lang: "si", text: "බිය යනු නොදැනුවත්කම පමණි" },
+  { name: "Tagalog", lang: "tl", text: "Ang takot ay kawalan lamang ng kaalaman" },
+  { name: "Indonesian", lang: "id", text: "Ketakutan hanyalah ketidaktahuan" },
+  { name: "Thai", lang: "th", text: "ความกลัวเป็นเพียงความไม่รู้" },
+  { name: "Vietnamese", lang: "vi", text: "Nỗi sợ chỉ là sự chưa thấu hiểu" },
+  { name: "Arabic", lang: "ar", dir: "rtl", text: "الخوف مجرد عدم معرفة" },
+  { name: "Yoruba", lang: "yo", text: "Ìbẹ̀rù jẹ́ àìmọ̀ lásán" },
+  { name: "Igbo", lang: "ig", text: "Ụjọ bụ naanị amaghị ihe" },
+  { name: "Hausa", lang: "ha", text: "Tsoro rashin sani ne kawai" },
+  { name: "Spanish", lang: "es", text: "El miedo es solo desconocimiento" },
+  { name: "Romanian", lang: "ro", text: "Frica este doar necunoaștere" },
+  { name: "Polish", lang: "pl", text: "Strach to tylko niewiedza" },
+  { name: "Russian", lang: "ru", text: "Страх — это лишь незнание" },
 ];
 
 const NAV = [
@@ -590,6 +618,55 @@ export default function AboutPage() {
             <p className="mt-4 text-sm text-slate-600">
               Are you a parent or sponsor? You can pay for your child&apos;s session securely from anywhere in the world.
             </p>
+          </div>
+        </section>
+
+        {/* ── Closing thought: fear is ignorance ── */}
+        <section aria-labelledby="fear-title" className="px-4 pb-12 md:pb-16">
+          <div className="mx-auto max-w-4xl rounded-2xl bg-slate-900 px-5 py-10 text-center md:px-12 md:py-14">
+            <h2
+              id="fear-title"
+              className="flex flex-col items-center justify-center gap-x-6 gap-y-3 lg:flex-row"
+            >
+              <span className="font-display text-3xl font-semibold leading-tight text-white md:text-4xl">
+                Fear is ignorance.
+              </span>
+              <span aria-hidden="true" className="hidden h-10 w-px bg-teal-400/60 lg:block" />
+              <span lang="ta" className={`${tamil.className} whitespace-nowrap text-[min(5vw,1.5rem)] leading-snug text-teal-200 md:text-3xl`}>
+                அச்சம் என்பது மடமையடா
+              </span>
+            </h2>
+            <p className="mt-3 text-sm text-slate-400">
+              <span lang="ta-Latn" className="italic">Achcham enbathu madamaiyada</span>, from a Tamil song by the poet
+              Kannadasan.
+            </p>
+            <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-slate-200">
+              Fear comes from not knowing. Knowledge removes it. A mentor who has walked the path gives you that
+              knowledge.
+            </p>
+
+            {/* The same words in 22 more languages. System fonts only (no downloads); wraps quietly. */}
+            <div className="mx-auto mt-10 max-w-3xl border-t border-white/10 pt-8">
+              <p id="motto-langs" className="text-xs font-semibold uppercase tracking-[0.2em] text-teal-300/80">
+                The same truth, in your language
+              </p>
+              <ul
+                aria-labelledby="motto-langs"
+                className="mt-5 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-2 text-sm leading-relaxed text-slate-300 md:gap-x-7 md:gap-y-3 md:text-base"
+              >
+                {MOTTO_TRANSLATIONS.map((m, i) => (
+                  <li
+                    key={m.lang}
+                    lang={m.lang}
+                    dir={m.dir}
+                    title={m.name}
+                    className={i % 3 === 1 ? "text-teal-100/90" : i % 3 === 2 ? "text-slate-400" : undefined}
+                  >
+                    {m.text}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
