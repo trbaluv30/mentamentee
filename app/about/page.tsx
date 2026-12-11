@@ -623,16 +623,17 @@ export default function AboutPage() {
 
         {/* ── Closing thought: fear is ignorance ── */}
         <section aria-labelledby="fear-title" className="px-4 pb-12 md:pb-16">
-          <div className="mx-auto max-w-4xl rounded-2xl bg-slate-900 px-5 py-10 text-center md:px-12 md:py-14">
+          <div className="mx-auto max-w-5xl rounded-2xl bg-slate-900 px-5 py-10 text-center md:px-12 md:py-14">
             <h2
               id="fear-title"
               className="flex flex-col items-center justify-center gap-x-6 gap-y-3 lg:flex-row"
             >
-              <span className="font-display text-3xl font-semibold leading-tight text-white md:text-4xl">
-                Fear is ignorance.
+              {/* Shown in capitals with CSS, so screen readers still read it as normal words. */}
+              <span className="font-display whitespace-nowrap text-[min(6.5vw,1.875rem)] font-semibold uppercase leading-tight tracking-wide text-white md:text-4xl lg:text-[1.875rem]">
+                Fear is ignorance
               </span>
-              <span aria-hidden="true" className="hidden h-10 w-px bg-teal-400/60 lg:block" />
-              <span lang="ta" className={`${tamil.className} whitespace-nowrap text-[min(5vw,1.5rem)] leading-snug text-teal-200 md:text-3xl`}>
+              <span aria-hidden="true" className="hidden h-10 w-px shrink-0 bg-teal-400/60 lg:block" />
+              <span lang="ta" className={`${tamil.className} whitespace-nowrap text-[min(5vw,1.5rem)] leading-snug text-teal-200 md:text-3xl lg:text-[1.625rem]`}>
                 அச்சம் என்பது மடமையடா
               </span>
             </h2>
