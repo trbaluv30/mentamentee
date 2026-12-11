@@ -1,4 +1,4 @@
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter, Noto_Sans_Tamil, Playfair_Display } from "next/font/google";
 
 // Option A: Playfair Display (headings) + Inter (body).
 // next/font downloads these at build time and serves them from our own domain, so there is no
@@ -16,4 +16,14 @@ export const body = Inter({
   weight: ["400", "500", "600", "700"],
   display: "swap",
   variable: "--font-body",
+});
+
+// Tamil, for the one Tamil line that closes the About page. Tamil subset only, one weight, no preload:
+// the browser fetches it only on a page that shows Tamil text, and system Tamil fonts show first (swap).
+export const tamil = Noto_Sans_Tamil({
+  subsets: ["tamil"],
+  weight: ["600"],
+  display: "swap",
+  preload: false,
+  fallback: ["Latha", "Nirmala UI", "Tamil Sangam MN", "Noto Sans Tamil", "sans-serif"],
 });

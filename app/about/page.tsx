@@ -14,6 +14,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { MobileCta } from "@/components/MobileCta";
+import { tamil } from "../fonts";
 
 
 export const metadata: Metadata = {
@@ -589,6 +590,32 @@ export default function AboutPage() {
             </div>
             <p className="mt-4 text-sm text-slate-600">
               Are you a parent or sponsor? You can pay for your child&apos;s session securely from anywhere in the world.
+            </p>
+          </div>
+        </section>
+
+        {/* ── Closing thought: fear is ignorance ── */}
+        <section aria-labelledby="fear-title" className="px-4 pb-12 md:pb-16">
+          <div className="mx-auto max-w-4xl rounded-2xl bg-slate-900 px-5 py-10 text-center md:px-12 md:py-14">
+            <h2
+              id="fear-title"
+              className="flex flex-col items-center justify-center gap-x-6 gap-y-3 lg:flex-row"
+            >
+              <span className="font-display text-3xl font-semibold leading-tight text-white md:text-4xl">
+                Fear is ignorance.
+              </span>
+              <span aria-hidden="true" className="hidden h-10 w-px bg-teal-400/60 lg:block" />
+              <span lang="ta" className={`${tamil.className} whitespace-nowrap text-[min(5vw,1.5rem)] leading-snug text-teal-200 md:text-3xl`}>
+                அச்சம் என்பது மடமையடா
+              </span>
+            </h2>
+            <p className="mt-3 text-sm text-slate-400">
+              <span lang="ta-Latn" className="italic">Achcham enbathu madamaiyada</span>, from a Tamil song by the poet
+              Kannadasan.
+            </p>
+            <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-slate-200">
+              Fear comes from not knowing. Knowledge removes it. A mentor who has walked the path gives you that
+              knowledge.
             </p>
           </div>
         </section>
