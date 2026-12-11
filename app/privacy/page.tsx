@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <Container className="max-w-3xl py-10 md:py-16">
       <h1 className="text-4xl font-display font-semibold tracking-tight text-slate-950 md:text-5xl">Privacy notice</h1>
-      <p className="mt-2 text-slate-600">Draft · Waitlist stage · Version waitlist-draft-2026-11-29b</p>
+      <p className="mt-2 text-slate-600">Draft · Waitlist stage · Version waitlist-draft-2026-12-11</p>
       <div className="mt-6">
         <DraftBanner>
           This notice is a draft under legal review. It covers the waitlist and mentor applications only. A full privacy
@@ -102,7 +102,10 @@ export default function PrivacyPage() {
         <p>
           Only service providers who help us run the waitlist, under contract: Airtable (database, USA) and
           Cloudflare (website hosting and security, USA). When bookings open, we will tell you about any new providers before they process
-          your data. We don&apos;t share your details with mentors until you book a session with them.
+          your data. Mentors never see a mentee&apos;s phone number, email, LinkedIn or date of birth. Before a booking is paid,
+          each side sees only the other&apos;s first name and last initial. After a mentee books and pays, they see the
+          mentor&apos;s full name and LinkedIn, and the mentor sees the mentee&apos;s 5-Year Roadmap form. You may choose to
+          share your own phone or email on a paid call. Under-18s must not share contact details.
         </p>
 
         <h2>How long we keep it</h2>

@@ -1,4 +1,5 @@
 import { createRecord } from "@/lib/airtable";
+import { CONTACT_NOTICE_VERSION, MENTEE_CONTACT_ACKS, ackName } from "@/lib/contact-privacy";
 import { ADULT_AGE, MIN_AGE, ageBand, readDob } from "@/lib/age";
 import { CORRIDORS } from "@/lib/corridors";
 import { COUNTRY_CODES } from "@/lib/countries";
@@ -18,7 +19,7 @@ import {
 export const runtime = "nodejs";
 
 const TABLE = process.env.AIRTABLE_WAITLIST_TABLE || "Waitlist";
-const PRIVACY_VERSION = "waitlist-draft-2026-11-29b";
+const PRIVACY_VERSION = "waitlist-draft-2026-12-11";
 
 export async function POST(req: Request) {
   const refused = await guardFormPost(req, "waitlist");
@@ -79,10 +80,15 @@ export async function POST(req: Request) {
     // Policy: no marketing to under-18s, whatever box was ticked.
     "Updates consent": isMinor ? false : f.checked("consent_updates"),
     "Guardian confirmed": isMinor ? f.checked("guardian_confirm") : false,
+    // True only when every "I understand" contact-privacy box was ticked.
+    "Contact privacy acknowledgement": MENTEE_CONTACT_ACKS.every((_, i) => f.checked(ackName(i))),
+    "Contact notice version": CONTACT_NOTICE_VERSION,
     "Privacy notice version": PRIVACY_VERSION,
     Status: "New",
   };
 
+  if (!record["Contact privacy acknowledgement"])
+    f.errors.push("Please tick every box under \"Your contact details stay private\"");
   if (!record["Privacy consent"]) f.errors.push("Please agree to the privacy notice so we can store your details");
   if (isMinor) {
     if (!record["Guardian name"] || !record["Guardian email"]) {
