@@ -67,6 +67,8 @@ const TABLES = [
       text("Full name"),
       email("Email"),
       phone("WhatsApp"),
+      phone("Mobile number"),
+      check("On WhatsApp"),
       url("LinkedIn"),
       single("Home country"),
       single("Country now"),

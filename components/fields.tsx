@@ -41,6 +41,8 @@ export function TextField({
   maxLength = 200,
   inputMode,
   hideOptional,
+  pattern,
+  title,
 }: Base & {
   /** Don't show "(optional)" for fields that are only needed in some cases. */
   hideOptional?: boolean;
@@ -49,6 +51,10 @@ export function TextField({
   placeholder?: string;
   maxLength?: number;
   inputMode?: "text" | "email" | "tel" | "url";
+  /** Browser check before sending. The server checks again. */
+  pattern?: string;
+  /** Message the browser shows when the pattern does not match. */
+  title?: string;
 }) {
   return (
     <label className={`stack ${wrap(wide)}`}>
@@ -66,6 +72,8 @@ export function TextField({
         placeholder={placeholder}
         maxLength={maxLength}
         inputMode={inputMode}
+        pattern={pattern}
+        title={title}
       />
     </label>
   );
