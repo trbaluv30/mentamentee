@@ -14,6 +14,7 @@ import {
   TextField,
   TimezoneInput,
 } from "@/components/fields";
+import { ContactPrivacyAck } from "@/components/ContactPrivacyAck";
 import { MobileCta } from "@/components/MobileCta";
 import { CheckIcon, Container, Eyebrow, H2 } from "@/components/ui";
 import {
@@ -25,6 +26,7 @@ import {
   MENTOR_STAGES,
   PROFESSIONS,
 } from "@/lib/options";
+import { MENTOR_CONTACT_ACKS } from "@/lib/contact-privacy";
 
 export const metadata: Metadata = {
   title: "Become a mentor",
@@ -49,6 +51,7 @@ const STEPS = [
 const ACKNOWLEDGEMENTS = [
   "I understand that Ment-a-Mentee deletes my ID images after checking them.",
   "I mentor as an independent peer guide. I do not give legal, immigration or medical advice.",
+  "Mentees see only my first name and last initial until they book and pay. Contact details are shared only on a paid call, and never with a mentee under 18.",
 ];
 
 export default function BecomeAMentorPage() {
@@ -150,7 +153,7 @@ export default function BecomeAMentorPage() {
                 type="tel"
                 inputMode="tel"
                 autoComplete="tel"
-                hint="Include your country code."
+                hint="Include your country code. Mentees never see it."
                 maxLength={25}
               />
               <TextField
@@ -159,7 +162,7 @@ export default function BecomeAMentorPage() {
                 type="url"
                 inputMode="url"
                 placeholder="linkedin.com/in/your-name"
-                hint="Helps us verify you faster."
+                hint="Helps us verify you faster. Mentees see it only after they book and pay."
                 maxLength={300}
               />
               <CountryField name="home_country" label="Your home country" hint="Where you're from." required />
@@ -212,6 +215,8 @@ export default function BecomeAMentorPage() {
                 maxLength={1500}
               />
             </Fieldset>
+
+            <ContactPrivacyAck items={MENTOR_CONTACT_ACKS} />
 
             <div className="space-y-4 rounded-3xl border border-slate-200 bg-white p-5 md:p-8">
               <Checkbox name="adult" required>

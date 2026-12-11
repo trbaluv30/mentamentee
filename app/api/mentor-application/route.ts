@@ -1,4 +1,5 @@
 import { createRecord } from "@/lib/airtable";
+import { CONTACT_NOTICE_VERSION, MENTOR_CONTACT_ACKS, ackName } from "@/lib/contact-privacy";
 import { COUNTRY_CODES } from "@/lib/countries";
 import { guardFormPost } from "@/lib/guard";
 import { FormReader, backWithError, redirectTo } from "@/lib/form";
@@ -16,7 +17,7 @@ import {
 export const runtime = "nodejs";
 
 const TABLE = process.env.AIRTABLE_MENTORS_TABLE || "Mentor Applications";
-const PRIVACY_VERSION = "waitlist-draft-2026-11-29b";
+const PRIVACY_VERSION = "waitlist-draft-2026-12-11";
 const BACK = "/become-a-mentor";
 
 export async function POST(req: Request) {
@@ -54,6 +55,9 @@ export async function POST(req: Request) {
     "Verification consent": f.checked("consent_verification"),
     "Peer guide acknowledgement": f.checked("peer_guide_ack"),
     "Privacy consent": f.checked("consent_privacy"),
+    // True only when every "I understand" contact-privacy box was ticked.
+    "Contact privacy acknowledgement": MENTOR_CONTACT_ACKS.every((_, i) => f.checked(ackName(i))),
+    "Contact notice version": CONTACT_NOTICE_VERSION,
     "Privacy notice version": PRIVACY_VERSION,
     Status: "New",
   };
@@ -62,6 +66,8 @@ export async function POST(req: Request) {
   if (!record["Verification consent"]) f.errors.push("Please agree to identity and credential verification");
   if (!record["Peer guide acknowledgement"])
     f.errors.push("Please confirm that you mentor as a peer guide, not as a legal, immigration or medical adviser");
+  if (!record["Contact privacy acknowledgement"])
+    f.errors.push("Please tick every box under \"Your contact details stay private\"");
   if (!record["Privacy consent"]) f.errors.push("Please agree to the privacy notice so we can store your details");
 
   if (f.errors.length) return backWithError(req, BACK, f.errors);

@@ -15,7 +15,9 @@ import {
   TextField,
   TimezoneInput,
 } from "@/components/fields";
+import { ContactPrivacyAck } from "@/components/ContactPrivacyAck";
 import { Container, Eyebrow } from "@/components/ui";
+import { MENTEE_CONTACT_ACKS } from "@/lib/contact-privacy";
 import { ADULT_AGE, MIN_AGE, MONTHS, birthYears } from "@/lib/age";
 import { corridorBySlug } from "@/lib/corridors";
 import {
@@ -72,7 +74,7 @@ export default async function JoinPage({ searchParams }: Props) {
               autoComplete="tel"
               inputMode="tel"
               placeholder="+91 98765 43210"
-              hint="Include your country code."
+              hint="Include your country code. Mentors never see it."
               maxLength={25}
             />
             <DateOfBirthField
@@ -187,6 +189,8 @@ export default async function JoinPage({ searchParams }: Props) {
             />
             <SelectField name="heard_from" label="How did you hear about us?" options={HEARD_FROM} />
           </Fieldset>
+
+          <ContactPrivacyAck items={MENTEE_CONTACT_ACKS} />
 
           <div className="space-y-4 rounded-3xl border border-slate-200 bg-white p-5 md:p-8">
             <Checkbox name="consent_privacy" required>
