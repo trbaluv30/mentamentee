@@ -19,7 +19,7 @@ import {
 export const runtime = "nodejs";
 
 const TABLE = process.env.AIRTABLE_WAITLIST_TABLE || "Waitlist";
-const PRIVACY_VERSION = "waitlist-draft-2026-12-11";
+const PRIVACY_VERSION = "waitlist-draft-2026-12-11b";
 
 export async function POST(req: Request) {
   const refused = await guardFormPost(req, "waitlist");

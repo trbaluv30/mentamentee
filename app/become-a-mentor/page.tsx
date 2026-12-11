@@ -147,22 +147,32 @@ export default function BecomeAMentorPage() {
             <Fieldset legend="About you" step={1}>
               <TextField name="full_name" label="Your full name" required autoComplete="name" maxLength={120} />
               <TextField name="email" label="Your email" type="email" required autoComplete="email" inputMode="email" />
-              <TextField
-                name="whatsapp"
-                label="Your WhatsApp number"
-                type="tel"
-                inputMode="tel"
-                autoComplete="tel"
-                hint="Include your country code. Mentees never see it."
-                maxLength={25}
-              />
+              <div className="space-y-3">
+                <TextField
+                  name="mobile"
+                  label="Your mobile number"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  required
+                  placeholder="+61 412 345 678"
+                  pattern="\+[0-9 \(\)\-]{7,20}"
+                  title="Start with + and your country code, for example +61 412 345 678"
+                  hint="Start with + and your country code. Mentees never see it."
+                  maxLength={25}
+                />
+                <Checkbox name="on_whatsapp">This number is on WhatsApp (optional).</Checkbox>
+              </div>
               <TextField
                 name="linkedin"
                 label="Your LinkedIn profile"
-                type="url"
                 inputMode="url"
+                autoComplete="url"
+                required
                 placeholder="linkedin.com/in/your-name"
-                hint="Helps us verify you faster. Mentees see it only after they book and pay."
+                pattern=".*linkedin\.com\/in\/.+"
+                title="Paste your profile link, for example linkedin.com/in/your-name"
+                hint="We use it to check who you are. Mentees see it only after they book and pay."
                 maxLength={300}
               />
               <CountryField name="home_country" label="Your home country" hint="Where you're from." required />

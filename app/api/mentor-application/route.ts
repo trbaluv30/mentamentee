@@ -17,7 +17,7 @@ import {
 export const runtime = "nodejs";
 
 const TABLE = process.env.AIRTABLE_MENTORS_TABLE || "Mentor Applications";
-const PRIVACY_VERSION = "waitlist-draft-2026-12-11";
+const PRIVACY_VERSION = "waitlist-draft-2026-12-11b";
 const BACK = "/become-a-mentor";
 
 export async function POST(req: Request) {
@@ -29,7 +29,9 @@ export async function POST(req: Request) {
   const record = {
     "Full name": f.text("full_name", { required: true, max: 120, label: "Full name" }),
     Email: f.email("email", { required: true, label: "Email" }),
-    WhatsApp: f.phone("whatsapp"),
+    // Required for mentors. Many US mentors don't use WhatsApp, so it is a plain mobile number with a WhatsApp tick box.
+    "Mobile number": f.text("mobile", { max: 25 }),
+    "On WhatsApp": f.checked("on_whatsapp"),
     LinkedIn: f.url("linkedin", { host: /(^|\.)linkedin\.com$/i, label: "LinkedIn profile" }),
     "Home country": f.choice("home_country", COUNTRY_CODES, { required: true, label: "Home country" }),
     "Country now": f.choice("current_country", COUNTRY_CODES, {
@@ -62,6 +64,13 @@ export async function POST(req: Request) {
     Status: "New",
   };
 
+  // Mentors must give both, so we can verify them. Mentees never see the number.
+  if (!record["Mobile number"]) f.errors.push("Please add your mobile number");
+  else if (!/^\+[0-9 ()-]{7,20}$/.test(record["Mobile number"]))
+    f.errors.push("Please start your mobile number with + and your country code");
+  if (!record.LinkedIn) f.errors.push("Please add your LinkedIn profile link");
+  else if (!/^https?:\/\/([a-z]{2,3}\.)?linkedin\.com\/in\/[^/?#]+/i.test(record.LinkedIn))
+    f.errors.push("Please use your LinkedIn profile link, like linkedin.com/in/your-name");
   if (!record["Confirms 18+"]) f.errors.push("Mentors must be 18 or older");
   if (!record["Verification consent"]) f.errors.push("Please agree to identity and credential verification");
   if (!record["Peer guide acknowledgement"])
