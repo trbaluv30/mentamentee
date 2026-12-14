@@ -5,7 +5,7 @@ import { Container, DraftBanner } from "@/components/ui";
 export const metadata: Metadata = { title: "Privacy notice (draft)" };
 
 // Based on the Global Baseline in architecture/01-platform-blueprint.md Section 7.1.1.
-// Scope: waitlist + mentor applications only. Needs privacy-lawyer review before launch,
+// Scope: free 5-Year Plan tool, mentor match requests and mentor applications only. Needs privacy-lawyer review before launch,
 // and the India grievance officer details (launch plan IND-02) must be filled in.
 // Bump PRIVACY_VERSION in both API routes when this text changes.
 
@@ -13,10 +13,10 @@ export default function PrivacyPage() {
   return (
     <Container className="max-w-3xl py-10 md:py-16">
       <h1 className="text-4xl font-display font-semibold tracking-tight text-slate-950 md:text-5xl">Privacy notice</h1>
-      <p className="mt-2 text-slate-600">Draft · Waitlist stage · Version waitlist-draft-2026-12-11b</p>
+      <p className="mt-2 text-slate-600">Draft · Pre-launch · Version prelaunch-draft-2026-12-14</p>
       <div className="mt-6">
         <DraftBanner>
-          This notice is a draft under legal review. It covers the waitlist and mentor applications only. A full privacy
+          This notice is a draft under legal review. It covers the free 5-Year Plan tool, requests to find a mentor, and mentor applications only. A full privacy
           notice, with country-specific sections, will be published before bookings open.
         </DraftBanner>
       </div>
@@ -56,6 +56,13 @@ export default function PrivacyPage() {
           Please don&apos;t send us health information, government ID numbers or other sensitive details. We don&apos;t
           ask for ID documents on this website; we collect those later, through a secure verification provider, only
           for mentors and for bookings.
+        </p>
+        <h3>The free 5-Year Plan tool</h3>
+        <p>
+          The 5-Year Plan and &quot;Am I on track?&quot; check at <a href="/plan">/plan</a> do not ask for your name or
+          email, and we don&apos;t save your answers in our database. Your choices (country, career goal, stage,
+          destination and the steps you tick) are kept only in the page link, so you can come back to it or share it.
+          Like any website, our hosting provider may keep short-term technical logs of page links for security.
         </p>
 
         <h2>Why we use it</h2>
@@ -100,7 +107,7 @@ export default function PrivacyPage() {
 
         <h2>Who we share it with</h2>
         <p>
-          Only service providers who help us run the waitlist, under contract: Airtable (database, USA) and
+          Only service providers who help us run this website, under contract: Airtable (database, USA) and
           Cloudflare (website hosting and security, USA). When bookings open, we will tell you about any new providers before they process
           your data. Mentors never see a mentee&apos;s phone number, email, LinkedIn or date of birth. Before a booking is paid,
           each side sees only the other&apos;s first name and last initial. After a mentee books and pays, they see the
@@ -110,7 +117,7 @@ export default function PrivacyPage() {
 
         <h2>How long we keep it</h2>
         <p>
-          We keep waitlist and application data for up to 24 months after our last contact with you, then delete it,
+          We keep mentor match requests and application data for up to 24 months after our last contact with you, then delete it,
           unless you create an account. You can ask us to delete it sooner.
         </p>
 

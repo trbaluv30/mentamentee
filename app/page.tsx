@@ -63,12 +63,13 @@ export default function HomePage() {
             can light the way for you. Plan your next five to six years together, and skip the costly mistakes.
           </Lead>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Cta href="/join">Join the free waitlist</Cta>
+            <Cta href="/plan">Get my free 5-Year Plan</Cta>
             <Cta href="/become-a-mentor" variant="secondary">
               Become a mentor
             </Cta>
           </div>
-          <ul className="mt-8 flex flex-col gap-3 text-[15px] font-semibold text-slate-700 sm:flex-row sm:flex-wrap sm:gap-6">
+          <p className="mt-3 text-[15px] font-semibold text-slate-600">Free. Takes 2 minutes. No sign-up.</p>
+          <ul className="mt-6 flex flex-col gap-3 text-[15px] font-semibold text-slate-700 sm:flex-row sm:flex-wrap sm:gap-6">
             {["Verified mentors only", "Online, from anywhere", "Medicine · Nursing · Physiotherapy"].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <CheckIcon className="h-5 w-5 text-teal-600" />
@@ -96,6 +97,40 @@ export default function HomePage() {
         </Container>
       </section>
 
+      {/* ── Free now ── */}
+      <section aria-labelledby="free-title" className="bg-teal-50/60">
+        <Container className="py-14 md:py-20">
+          <Eyebrow>Free, right now</Eyebrow>
+          <H2 id="free-title" className="mt-3 max-w-3xl">
+            Don&apos;t wait. Start your plan today.
+          </H2>
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {[
+              {
+                title: "Your 5-Year Plan",
+                body: "Answer 4 questions. See every step from today to your first job abroad, with dates and official links.",
+              },
+              {
+                title: "Am I on track?",
+                body: "Tick what you have done. Get a green, amber or red score, and the next steps to fix any gaps.",
+              },
+            ].map((f) => (
+              <div key={f.title} className="flex gap-4 rounded-3xl bg-white p-6 ring-1 ring-slate-200 md:p-8">
+                <CheckIcon className="h-8 w-8 text-teal-600" />
+                <div>
+                  <h3 className="text-2xl font-display font-semibold tracking-tight text-slate-950">{f.title}</h3>
+                  <p className="mt-2 text-lg leading-relaxed text-slate-700">{f.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <Cta href="/plan" className="mt-8 w-full sm:w-auto">
+            Get my free 5-Year Plan
+          </Cta>
+          <p className="mt-3 text-[15px] text-slate-600">No sign-up. No email. We don&apos;t save your answers.</p>
+        </Container>
+      </section>
+
       {/* ── How it works ── */}
       <section aria-labelledby="steps-title">
         <Container className="py-14 md:py-24">
@@ -116,7 +151,7 @@ export default function HomePage() {
       </section>
 
       {/* ── Framework ── */}
-      <section aria-labelledby="framework-title" className="bg-teal-50/60">
+      <section aria-labelledby="framework-title" className="bg-slate-50">
         <Container className="py-14 md:py-24">
           <Eyebrow>The 5–6 Year Framework</Eyebrow>
           <H2 id="framework-title" className="mt-3 max-w-4xl">
@@ -164,7 +199,7 @@ export default function HomePage() {
             ))}
             <li>
               <Link
-                href="/join"
+                href="/plan"
                 className="flex h-full min-h-[96px] flex-col justify-center rounded-3xl bg-slate-950 p-5 text-white hover:bg-slate-800"
               >
                 <span className="text-xl font-display font-semibold tracking-tight">From somewhere else?</span>
@@ -230,11 +265,15 @@ export default function HomePage() {
             Your next five years start with one conversation.
           </H2>
           <Lead className="mx-auto mt-4 max-w-2xl">
-            Join the waitlist today. We&apos;ll let you know as soon as a verified mentor for your journey is ready.
+            Start today. Get your free 5-Year Plan in 2 minutes and see if you are on track. Then meet a verified mentor
+            who can check it with you.
           </Lead>
-          <Cta href="/join" className="mt-8">
-            Join the waitlist
-          </Cta>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Cta href="/plan">Get my free 5-Year Plan</Cta>
+            <Cta href="/join" variant="secondary">
+              Find a mentor
+            </Cta>
+          </div>
         </Container>
       </section>
 

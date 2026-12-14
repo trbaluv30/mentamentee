@@ -129,11 +129,17 @@ export default function HowItWorksPage() {
             We&apos;re opening with a small group of verified mentors.
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-300 md:text-xl">
-            Join the waitlist now and you&apos;ll be first in line when a mentor for your journey is ready.
+            You don&apos;t have to wait to start. Get your free 5-Year Plan now, check if you are on track, and ask to
+            meet a mentor for your journey.
           </p>
-          <Cta href="/join" variant="light" className="mt-8">
-            Join the waitlist
-          </Cta>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Cta href="/plan" variant="light">
+              Get my free 5-Year Plan
+            </Cta>
+            <Cta href="/join" variant="ghost">
+              Find a mentor
+            </Cta>
+          </div>
         </Container>
       </section>
 

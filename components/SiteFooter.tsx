@@ -5,7 +5,7 @@ import { DISCLAIMER } from "./ui";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-slate-200 bg-slate-50 pb-28 sm:pb-0">
+    <footer className="print:hidden border-t border-slate-200 bg-slate-50 pb-28 sm:pb-0">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-2 md:px-6 lg:grid-cols-4">
         <div>
           <Logo />
@@ -16,7 +16,8 @@ export function SiteFooter() {
         <FooterCol
           title="For you"
           links={[
-            { href: "/join", label: "Join the waitlist" },
+            { href: "/plan", label: "Free 5-Year Plan" },
+            { href: "/join", label: "Find a mentor" },
             { href: "/how-it-works", label: "How it works" },
             { href: "/become-a-mentor", label: "Become a mentor" },
             { href: "/about", label: "About us" },
