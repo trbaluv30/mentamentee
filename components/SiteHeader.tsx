@@ -10,7 +10,7 @@ const NAV = [
 // No JavaScript: the mobile menu is a native <details> element.
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+    <header className="print:hidden sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 md:px-6">
         <Link href="/" aria-label="Ment-a-Mentee home" className="flex-none">
           <Logo />
@@ -27,10 +27,10 @@ export function SiteHeader() {
             </Link>
           ))}
           <Link
-            href="/join"
+            href="/plan"
             className="ml-2 inline-flex min-h-[44px] items-center rounded-full bg-teal-700 px-5 text-[15px] font-bold text-white hover:bg-teal-800"
           >
-            Join the waitlist
+            Get my free plan
           </Link>
         </nav>
 
@@ -50,7 +50,7 @@ export function SiteHeader() {
             aria-label="Main"
             className="absolute right-0 top-14 w-[min(88vw,320px)] rounded-2xl border border-slate-200 bg-white p-2 shadow-xl"
           >
-            {[{ href: "/", label: "Home" }, ...NAV, { href: "/join", label: "Join the waitlist" }].map((n) => (
+            {[{ href: "/", label: "Home" }, ...NAV, { href: "/plan", label: "Get my free 5-Year Plan" }, { href: "/join", label: "Find a mentor" }].map((n) => (
               <Link
                 key={n.href}
                 href={n.href}

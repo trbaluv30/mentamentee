@@ -36,13 +36,14 @@ export function Cta({
 }: {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "secondary" | "light";
+  variant?: "primary" | "secondary" | "light" | "ghost";
   className?: string;
 }) {
   const styles = {
     primary: "bg-teal-700 text-white hover:bg-teal-800",
     secondary: "border-2 border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white",
     light: "bg-white text-slate-950 hover:bg-teal-50",
+    ghost: "border-2 border-white text-white hover:bg-white hover:text-slate-950",
   }[variant];
   return (
     <Link

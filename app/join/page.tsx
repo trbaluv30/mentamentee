@@ -20,6 +20,7 @@ import { Container, Eyebrow } from "@/components/ui";
 import { MENTEE_CONTACT_ACKS } from "@/lib/contact-privacy";
 import { ADULT_AGE, MIN_AGE, MONTHS, birthYears } from "@/lib/age";
 import { corridorBySlug } from "@/lib/corridors";
+import { readPlanParams } from "@/lib/plan";
 import {
   BUDGET_BANDS,
   DESTINATIONS,
@@ -31,27 +32,44 @@ import {
 } from "@/lib/options";
 
 export const metadata: Metadata = {
-  title: "Join the waitlist",
+  title: "Find a mentor",
   description: "Tell us where you are and where you want to go. We'll match you with a verified mentor who has walked your path.",
 };
 
-type Props = { searchParams: Promise<{ journey?: string; error?: string }> };
+type Props = {
+  searchParams: Promise<{ journey?: string; error?: string; from?: string; profession?: string; to?: string; stage?: string }>;
+};
 
 export default async function JoinPage({ searchParams }: Props) {
-  const { journey, error } = await searchParams;
+  const sp = await searchParams;
+  const { journey, error } = sp;
   const corridor = journey ? corridorBySlug(journey) : undefined;
+  // Pre-fill from the free 5-Year Plan (/plan) when the student comes from there. Only known values are used.
+  const plan = readPlanParams(sp).draft;
+  const fromCountry = plan.from || corridor?.from;
+  const profession = plan.profession ?? corridor?.profession;
+  const destinations = plan.to ? [plan.to] : corridor?.to;
 
   return (
     <section aria-labelledby="join-title" className="bg-slate-50">
       <Container className="max-w-3xl py-10 md:py-16">
-        <Eyebrow>Join the waitlist · free</Eyebrow>
+        <Eyebrow>Find a mentor · free to ask</Eyebrow>
         <h1 id="join-title" className="mt-3 text-4xl font-display font-semibold leading-[1.04] tracking-tight text-slate-950 md:text-6xl">
           Tell us about your dream.
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-slate-700 md:text-xl">
-          Answer a few questions so we can find the right mentor for you. It takes about 3 minutes. Your answers become
-          the start of your 5-Year Roadmap.
+          Answer a few questions so we can find the right mentor for you. It takes about 3 minutes. We will email you
+          when a verified mentor for your journey can meet you. Your answers become the start of your 5-Year Roadmap.
         </p>
+        {!corridor && !plan.profession && (
+          <p className="mt-4 text-[15px] text-slate-700">
+            Want to see your steps first?{" "}
+            <Link href="/plan" className="font-bold text-teal-800 underline underline-offset-4">
+              Get your free 5-Year Plan
+            </Link>{" "}
+            in 2 minutes.
+          </p>
+        )}
         {corridor && (
           <p className="mt-4 inline-flex rounded-full bg-teal-100 px-4 py-2 text-[15px] font-semibold text-teal-900">
             Journey: {corridor.headline}
@@ -123,23 +141,23 @@ export default async function JoinPage({ searchParams }: Props) {
               label="Your home country"
               hint="Where you're from (your nationality)."
               required
-              defaultValue={corridor?.from}
+              defaultValue={fromCountry}
             />
             <CountryField
               name="residence_country"
               label="Where you live now"
               hint="Where you live most of the year."
               required
-              defaultValue={corridor?.from}
+              defaultValue={fromCountry}
             />
             <SelectField
               name="profession"
               label="Your career goal"
               required
               options={PROFESSIONS}
-              defaultValue={corridor?.profession}
+              defaultValue={profession}
             />
-            <SelectField name="stage" label="Your stage today" required options={MENTEE_STAGES} />
+            <SelectField name="stage" label="Your stage today" required options={MENTEE_STAGES} defaultValue={plan.stage} />
           </Fieldset>
 
           <Fieldset legend="Where you want to go" step={3}>
@@ -150,7 +168,7 @@ export default async function JoinPage({ searchParams }: Props) {
               required
               columns={2}
               options={[...DESTINATIONS, { value: "UNSURE", label: "I'm Not Sure Yet" }]}
-              defaultValues={corridor?.to}
+              defaultValues={destinations}
             />
             <ChoiceGroup
               name="exams"
@@ -206,7 +224,7 @@ export default async function JoinPage({ searchParams }: Props) {
             <p className="text-sm leading-relaxed text-slate-600">
               Mentors share what they learned. This is not legal, visa, money or medical advice.
             </p>
-            <SubmitButton>Join the waitlist</SubmitButton>
+            <SubmitButton>Find my mentor</SubmitButton>
           </div>
         </form>
       </Container>

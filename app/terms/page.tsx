@@ -13,18 +13,28 @@ export default function TermsPage() {
   return (
     <Container className="max-w-3xl py-10 md:py-16">
       <h1 className="text-4xl font-display font-semibold tracking-tight text-slate-950 md:text-5xl">Terms of Service</h1>
-      <p className="mt-2 text-slate-600">Draft v0.5 · Waitlist stage</p>
+      <p className="mt-2 text-slate-600">Draft v0.5 · Pre-launch</p>
       <div className="mt-6">
         <DraftBanner>
-          These Terms are a draft under legal review. Right now Ment-a-Mentee only runs a free waitlist and mentor
-          applications; no sessions are sold yet. The full Terms will be published here, and you will be asked to agree
+          These Terms are a draft under legal review. Right now Ment-a-Mentee only offers a free 5-Year Plan tool,
+          free requests to find a mentor, and mentor applications; no sessions are sold yet. The full Terms will be published here, and you will be asked to agree
           to them, before you can book a paid session.
         </DraftBanner>
       </div>
       <Prose>
-        <h2>The waitlist</h2>
+        <h2>The free 5-Year Plan tool</h2>
         <p>
-          Joining the waitlist or applying to mentor is free and does not create an account or a contract for
+          The 5-Year Plan and the &quot;Am I on track?&quot; check are free, general information built from public
+          pathway rules and the experience of people who walked these paths. They are{" "}
+          <strong>not legal, immigration, financial or medical advice</strong>, and they do not guarantee any exam
+          result, registration, visa, job or residency place. Dates in a plan are examples only. Licensing bodies change
+          their rules and fees often: always confirm each step with the official body before you act or pay. To the
+          extent the law allows, Ment-a-Mentee is not responsible for decisions you make based on the plan alone.
+        </p>
+
+        <h2>Requests to find a mentor</h2>
+        <p>
+          Asking us to find you a mentor or applying to mentor is free and does not create an account or a contract for
           sessions. We use your answers to match you with a mentor and to contact you about launch, as described in the{" "}
           <Link href="/privacy">privacy notice</Link>. You can ask us to remove you at any time.
         </p>

@@ -1,8 +1,9 @@
 # Ment-a-Mentee website (Phase 0: validate)
 
-The public website for **mentamentee.com**. Its only job right now is to prove demand before we build bookings:
+The public website for **mentamentee.com**. Its job right now is to give students real value on day one and prove demand before we build bookings:
 
-- collect a **mentee waitlist** with a short 5-Year Roadmap intake (goal: 200 sign-ups), and
+- give every visitor a **free 5-Year Plan and "Am I on track?" check** at `/plan`, with no sign-up,
+- collect **mentor match requests** with a short 5-Year Roadmap intake (goal: 200 sign-ups), and
 - recruit the **first 20 verified founding mentors**.
 
 Paid bookings come later (Gate A, 1 Feb 2027). Nothing here takes payments.
@@ -15,9 +16,12 @@ Paid bookings come later (Gate A, 1 Feb 2027). Nothing here takes payments.
 | How it works (5–6 Year Framework) | `/how-it-works` |
 | For mentors + mentor application form | `/become-a-mentor` |
 | About | `/about` |
-| Mentee waitlist + roadmap intake form | `/join` (add `?journey=<slug>` to pre-fill) |
+| Free 5-Year Plan + "Am I on track?" check | `/plan` (add `?from=IN&profession=medicine&to=US&stage=uni_early` to open a plan) |
+| Find a mentor (match request + roadmap intake form) | `/join` (add `?journey=<slug>`, or the `/plan` fields, to pre-fill) |
 | Five launch journey pages | `/journeys/india-medicine-us`, `/journeys/philippines-nursing-australia`, `/journeys/pakistan-medicine-us`, `/journeys/sri-lanka-medicine-australia-nz`, `/journeys/nepal-physiotherapy-nz` |
 | Terms (draft summary) and Privacy notice (draft) | `/terms`, `/privacy` |
+
+The 5-Year Plan is built on the server from the plan template library in `lib/plan-templates.ts` (generated from `architecture/06-plan-templates/template_milestones.csv` in the project files; facts checked 24 Nov 2026, re-check by 24 May 2027). It saves nothing: the student's choices live only in the page link, so it can be shared on WhatsApp. It works with JavaScript turned off.
 
 Both forms are plain HTML forms. They post to `/api/waitlist` and `/api/mentor-application`, which check every field on the server and save a row in **Airtable**. They work with JavaScript turned off.
 

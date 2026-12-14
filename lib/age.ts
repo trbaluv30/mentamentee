@@ -1,4 +1,4 @@
-// Date of birth helpers for the mentee waitlist.
+// Date of birth helpers for the mentee "find a mentor" form.
 // We ask for the date of birth (not an age band) so we can:
 //   1. check the person is 16 or older (Terms 5.1, verification module Level 0),
 //   2. know when a parent or guardian must join (16 and 17), and

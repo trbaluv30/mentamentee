@@ -11,14 +11,14 @@ export default async function ThanksPage({ searchParams }: Props) {
   return (
     <section className="bg-gradient-to-b from-teal-50 to-white">
       <Container className="max-w-3xl py-16 text-center md:py-28">
-        <Eyebrow>{mentor ? "Application received" : "You're on the list"}</Eyebrow>
+        <Eyebrow>{mentor ? "Application received" : "Request received"}</Eyebrow>
         <h1 className="mt-4 text-4xl font-display font-semibold leading-[1.04] tracking-tight text-slate-950 md:text-6xl">
           {mentor ? "Thank you. You're going to change someone's path." : "You've taken your first step."}
         </h1>
         <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-slate-700 md:text-xl">
           {mentor
             ? "We'll email you within a few days to book a 15-minute call with our founding team."
-            : "We'll email you as soon as a verified mentor for your journey is ready. Keep an eye on your inbox, and your spam folder."}
+            : "We'll email you as soon as a verified mentor for your journey can meet you. Check your inbox, and your spam folder. In the meantime, keep working on your free plan."}
         </p>
         {p.minor === "1" && (
           <p className="mx-auto mt-4 max-w-xl rounded-2xl bg-amber-50 p-4 text-[15px] text-amber-950">
@@ -27,7 +27,11 @@ export default async function ThanksPage({ searchParams }: Props) {
           </p>
         )}
         <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-          <Cta href="/how-it-works">See how it works</Cta>
+          {mentor ? (
+            <Cta href="/how-it-works">See how it works</Cta>
+          ) : (
+            <Cta href="/plan">Open my free 5-Year Plan</Cta>
+          )}
           <Cta href="/" variant="secondary">
             Back to home
           </Cta>

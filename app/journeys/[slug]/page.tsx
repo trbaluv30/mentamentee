@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MobileCta } from "@/components/MobileCta";
 import { CheckIcon, Container, Cta, Eyebrow, H2, Lead } from "@/components/ui";
@@ -25,6 +26,7 @@ export default async function JourneyPage({ params }: Props) {
   const c = corridorBySlug((await params).slug);
   if (!c) notFound();
   const joinHref = `/join?journey=${c.slug}`;
+  const planHref = `/plan?from=${c.from}&profession=${c.profession}&to=${c.to[0]}#plan-form`;
 
   return (
     <>
@@ -38,10 +40,15 @@ export default async function JourneyPage({ params }: Props) {
           </h1>
           <Lead className="mt-6 max-w-2xl">{c.intro}</Lead>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Cta href={joinHref}>Find your mentor</Cta>
-            <Cta href="/become-a-mentor" variant="secondary">
-              Already there? Become a mentor
+            <Cta href={planHref}>Get my free plan for this journey</Cta>
+            <Cta href={joinHref} variant="secondary">
+              Find your mentor
             </Cta>
+          </div>
+          <div className="mt-4">
+            <Link href="/become-a-mentor" className="inline-flex min-h-[44px] items-center font-bold text-teal-800 underline underline-offset-4">
+              Already there? Become a mentor
+            </Link>
           </div>
         </Container>
       </section>
@@ -101,15 +108,23 @@ export default async function JourneyPage({ params }: Props) {
             ))}
           </ul>
           <div className="mt-12 rounded-3xl bg-teal-700 p-8 text-center text-white md:p-12">
-            <p className="text-3xl font-display font-semibold tracking-tight md:text-4xl">Your mentor for this journey is waiting.</p>
-            <Cta href={joinHref} variant="light" className="mt-6">
-              Join the waitlist
-            </Cta>
+            <p className="text-3xl font-display font-semibold tracking-tight md:text-4xl">Start your journey today.</p>
+            <p className="mx-auto mt-3 max-w-xl text-lg text-teal-50">
+              See every step with dates, check if you are on track, then meet a mentor who did it.
+            </p>
+            <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+              <Cta href={planHref} variant="light">
+                Get my free plan
+              </Cta>
+              <Cta href={joinHref} variant="ghost">
+                Find your mentor
+              </Cta>
+            </div>
           </div>
         </Container>
       </section>
 
-      <MobileCta primary={{ href: joinHref, label: "Find your mentor" }} />
+      <MobileCta primary={{ href: planHref, label: "Get my free plan" }} />
     </>
   );
 }
